@@ -1,27 +1,8 @@
 <p align="center">
-  <img src="assets/hero.svg" alt="Amaia Martin Grande operations center in orbital amber" width="100%">
+  <img src="assets/opening.svg" alt="Amaia Martin Grande operations center in orbital amber" width="100%">
 </p>
 
-**Data Science & Machine Learning Engineer | AI & Backend Development**
-
-I am a Data Science and Artificial Intelligence student, specialized in building end-to-end Machine Learning solutions and data-driven systems. My work focuses on transforming raw data into impactful, production-ready models that solve real business problems.
-
-I have developed complete ML pipelines—from data cleaning and feature engineering to model optimization and deployment—working with technologies such as Python, XGBoost, Docker, and modern backend frameworks like FastAPI and Flask.
-
-I thrive at the intersection of Machine Learning, software engineering, and business strategy. I don’t just train models—I design scalable solutions, evaluate their real-world impact, and integrate them into functional applications.
-
-**My Approach: “From Model to Impact”**
-
-I believe that a good model is not enough. The real value lies in making it usable, interpretable, and economically meaningful.
-
-My workflow is based on:
-- Deep data understanding (EDA, null handling, outliers)
-- Robust feature engineering
-- Careful model selection and optimization (GridSearchCV, cross-validation)
-- Business-oriented evaluation (F1-score, ROI, decision thresholds)
-- Deployment-ready solutions (Docker, APIs, automated inference)
-
-I focus on building solutions that are not only accurate, but also efficient, scalable, and aligned with business objectives.
+<p align="center"><a href="https://amg00005.github.io/amg00005/"><img src="assets/btn-demos.svg" alt="Open the interactive operations center" height="46"></a></p>
 
 <p align="center">
   <a href="https://www.linkedin.com/in/amaia-martin-grande-8aa3a82a2"><img src="assets/btn-linkedin.svg" alt="LinkedIn" height="42"></a>

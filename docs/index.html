@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amaia Martin Grande · Operations Center</title>
+<style>
+:root{--bg:#0d0f14;--panel:#171008;--panel2:#241708;--amber:#ffb347;--orange:#ff9a3c;--cream:#fff3e0;--muted:#9aa7b8;--line:#5a3a14}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#e8edf5;font-family:Inter,Helvetica,Arial,sans-serif}
+main{max-width:1080px;margin:auto;padding:42px 24px 80px}
+.mono{font-family:ui-monospace,Menlo,monospace}.kicker{color:var(--orange);font-family:ui-monospace,monospace}
+h1{font-size:clamp(42px,7vw,76px);line-height:.95;margin:18px 0}h2{color:var(--orange);font-size:clamp(28px,4.5vw,44px);line-height:1.12}
+p.lead{color:var(--muted);font-size:20px;line-height:1.55;max-width:900px}
+.num{color:var(--orange);font-family:ui-monospace,monospace;font-weight:700;margin-right:28px}
+.step{font-size:19px;color:#c7d0dd;margin:18px 0}
+.panel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:24px;margin:34px 0;box-shadow:0 18px 50px #0008}
+.btn{display:inline-block;border:1px solid var(--amber);color:var(--cream);border-radius:999px;padding:12px 20px;text-decoration:none;margin:6px 6px 6px 0;background:#241708}
+.btn:hover{background:var(--orange);color:#171008}
+input,select{background:#0d0f14;color:var(--cream);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.card{background:#120b04;border:1px solid var(--line);border-radius:18px;padding:20px;transition:.2s}.card:hover{transform:translateY(-4px);border-color:var(--amber)}
+.card a{color:var(--cream);text-decoration:none}.tag{color:var(--muted);font-family:ui-monospace,monospace;font-size:12px}.demo{color:#171008;background:var(--orange);border-radius:999px;padding:3px 9px;font-weight:700}
+.bar{height:22px;background:var(--orange);border-radius:7px;transition:width .5s}.row{display:grid;grid-template-columns:190px 1fr 30px;gap:14px;align-items:center;margin:12px 0}
+code,pre{font-family:ui-monospace,monospace}pre{background:#08090d;border:1px solid var(--line);border-radius:14px;padding:18px;overflow:auto;color:#ffd9a8}
+.node{cursor:pointer}.node:hover circle{stroke:#fff}
+@media(max-width:640px){.row{grid-template-columns:120px 1fr 24px}}
+</style></head><body><main>
+<div class="kicker">▸ dashboard: profile-systems</div>
+<h1>Amaia Martin Grande</h1>
+<h2>Data Science &amp; Machine Learning Engineer | AI &amp; Backend Development</h2>
+<p class="lead">I am a Data Science and Artificial Intelligence student, specialized in building end-to-end Machine Learning solutions and data-driven systems. My work focuses on transforming raw data into impactful, production-ready models that solve real business problems.</p>
+<p class="lead">I have developed complete ML pipelines — from data cleaning and feature engineering to model optimization and deployment — working with technologies such as Python, XGBoost, Docker, and modern backend frameworks like FastAPI and Flask.</p>
+<p class="lead">I thrive at the intersection of Machine Learning, software engineering, and business strategy. I don’t just train models — I design scalable solutions, evaluate their real-world impact, and integrate them into functional applications.</p>
+<h3 class="mono" style="color:var(--orange)">My Approach: “From Model to Impact”</h3>
+<p class="lead">I believe that a good model is not enough. The real value lies in making it usable, interpretable, and economically meaningful.</p>
+<p class="lead">My workflow is based on:</p>
+<div class="step"><span class="num">01</span>Deep data understanding (EDA, null handling, outliers)</div>
+<div class="step"><span class="num">02</span>Robust feature engineering</div>
+<div class="step"><span class="num">03</span>Careful model selection and optimization (GridSearchCV, cross-validation)</div>
+<div class="step"><span class="num">04</span>Business-oriented evaluation (F1-score, ROI, decision thresholds)</div>
+<div class="step"><span class="num">05</span>Deployment-ready solutions (Docker, APIs, automated inference)</div>
+<p><a class="btn" href="https://www.linkedin.com/in/amaia-martin-grande-8aa3a82a2">LinkedIn</a><a class="btn" href="#projects">▶ Project modules</a><a class="btn" href="https://github.com/amg00005?tab=repositories">All repositories</a></p>
+
+<section class="panel"><h3 class="mono" style="color:var(--amber)">● LIVE · OPERATIONS MAP</h3>
+<svg viewBox="0 0 940 340" width="100%" role="img" aria-label="Operations map"></svg>
+<p id="nodeInfo" class="lead">Tap a node to filter the project modules.</p></section>
+
+<section class="panel" id="projects"><h3 class="mono" style="color:var(--amber)">🛰 PROJECT MODULES</h3>
+<p><input id="q" placeholder="Search projects or tech…" size="28"> <select id="area"><option value="">All areas</option></select> <label><input type="checkbox" id="onlyDemo"> only demos</label></p>
+<div id="chart"></div><div class="grid" id="cards"></div></section>
+
+<section class="panel"><h3 class="mono" style="color:var(--amber)">🗃 DATABASES · MYSQL + MONGODB</h3>
+<p class="lead">Relational and non-relational work, side by side. Build a query:</p>
+<p><select id="db"><option value="mysql">MySQL · courses</option><option value="mongo">MongoDB · watches</option></select>
+<select id="order"><option value="desc">highest first</option><option value="asc">lowest first</option></select>
+<button class="btn" id="run">Run query</button></p>
+<pre id="query"></pre><div id="result"></div></section>
+
+<section class="panel"><h3 class="mono" style="color:var(--amber)">🎚 ML THRESHOLD SIMULATOR</h3>
+<p class="lead">Illustrative synthetic distribution. Move the decision threshold:</p>
+<input type="range" id="thr" min="10" max="90" value="50" style="width:100%">
+<p class="mono" id="thrOut"></p><svg id="sim" viewBox="0 0 900 220" width="100%"></svg></section>
+
+<p class="lead">✨ I am passionate about turning data into intelligent systems that create real value.</p>
+</main>
+<script>
+const P=[
+['Hotel cancellations','hotel-cancellation-xgboost','ML','XGBoost Docker thresholds',''],
+['Financial sentiment','financial-sentiment-nlp','NLP','NLP Spanish English market fear',''],
+['Neural networks','redes_neuronales','ML','Perceptron MLP LSTM GRU',''],
+['EFIWII courses','course-platform-flask-fastapi','Backend','Flask FastAPI MySQL','course-platform-flask-fastapi'],
+['Lunaria watch store','watch-store-flask-mongodb','Backend','Flask MongoDB admin cart','watch-store-flask-mongodb'],
+['E-commerce DevOps','ecommerce-devops-monitoring','DevOps','Elasticsearch InfluxDB AWS','ecommerce-devops-monitoring'],
+['NYC Taxi streaming','nyc-taxi-spark-kafka','Data','Spark Kafka lakehouse',''],
+['Oceanic Airlines','oceanic-airlines-shiny','Data','R Shiny routes profit',''],
+['PiCar-X robot','UAX-efecto-invernadero','Vision','Robotics environmental inspection',''],
+['Artificial vision','artificial_vision','Vision','Fruit image classification',''],
+['LSB steganography','lsb-steganography','Crypto','Hide text images bits','lsb-steganography'],
+['BSGS vs Pollard Rho','bsgs-vs-pollard-rho','Crypto','Discrete logarithm','bsgs-vs-pollard-rho'],
+['Bloch sphere','bloch-sphere-qiskit','Crypto','Qiskit qubit quantum gates','bloch-sphere-qiskit'],
+['UAX course archive','uax','Archive','CNN clustering AURIGA','']];
+const areas=[...new Set(P.map(p=>p[2]))], area=document.getElementById('area');
+areas.forEach(a=>area.innerHTML+=`<option>${a}</option>`);
+const svg=document.querySelector('svg'), nodes=[['ML',150,105],['Backend',300,60],['Data',470,55],['Vision',650,80],['Crypto',800,150],['DevOps',650,260],['NLP',360,275],['Archive',165,245]];
+svg.innerHTML=nodes.map(([a,x,y])=>`<line x1="470" y1="170" x2="${x}" y2="${y}" stroke="#ff7a18" stroke-opacity=".45" stroke-dasharray="5 7"><animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.6s" repeatCount="indefinite"/></line>`).join('')+
+nodes.map(([a,x,y])=>`<g class="node" data-area="${a}"><circle cx="${x}" cy="${y}" r="34" fill="#241708" stroke="#ffb347" stroke-width="2"><animate attributeName="r" values="32;36;32" dur="2.4s" repeatCount="indefinite"/></circle><text x="${x}" y="${y+4}" text-anchor="middle" font-family="monospace" font-size="11" fill="#fff3e0">${a.toUpperCase()}</text></g>`).join('')+
+`<circle cx="470" cy="170" r="52" fill="#241708" stroke="#ffb347" stroke-width="3"/><text x="470" y="166" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#ffb347">AMAIA</text><text x="470" y="188" text-anchor="middle" font-family="monospace" font-size="10" fill="#fff3e0">OPS CENTER</text>`;
+document.querySelectorAll('.node').forEach(n=>n.onclick=()=>{area.value=n.dataset.area;render();document.getElementById('nodeInfo').textContent=n.dataset.area+' modules selected below.';document.getElementById('projects').scrollIntoView({behavior:'smooth'})});
+function render(){const q=document.getElementById('q').value.toLowerCase(),a=area.value,d=document.getElementById('onlyDemo').checked;
+const list=P.filter(p=>(!a||p[2]===a)&&(!d||p[4])&&((p[0]+p[2]+p[3]).toLowerCase().includes(q)));
+document.getElementById('cards').innerHTML=list.map(p=>`<article class="card"><div class="tag">● ${p[2].toUpperCase()} ${p[4]?'<span class="demo">▶ DEMO</span>':''}</div><h3><a href="https://github.com/amg00005/${p[1]}">${p[0]} ↗</a></h3><p style="color:var(--muted)">${p[3]}</p>${p[4]?`<a class="btn" href="https://amg00005.github.io/${p[4]}/">Open demo</a>`:''}</article>`).join('')||'<p class="lead">No modules match.</p>';
+const counts={};list.forEach(p=>counts[p[2]]=(counts[p[2]]||0)+1);
+document.getElementById('chart').innerHTML=Object.entries(counts).map(([k,v])=>`<div class="row"><span>${k}</span><div class="bar" style="width:${v*120}px"></div><b>${v}</b></div>`).join('')}
+['q','area','onlyDemo'].forEach(id=>document.getElementById(id).addEventListener('input',render));render();
+function run(){const db=document.getElementById('db').value,o=document.getElementById('order').value;
+document.getElementById('query').textContent=db==='mysql'?`SELECT c.title, COUNT(e.student_id) AS enrolled\nFROM courses c LEFT JOIN enrollments e ON e.course_id=c.id\nGROUP BY c.title ORDER BY enrolled ${o.toUpperCase()};`:`db.watches.aggregate([\n { $match:{stock:{$gt:0}} },\n { $group:{_id:"$brand",watches:{$sum:1}} },\n { $sort:{watches:${o==='desc'?-1:1}} }\n])`;
+document.getElementById('result').innerHTML='<p class="lead">Illustrative result rows would appear here; the real schemas live in the linked repositories.</p>'}
+document.getElementById('run').onclick=run;run();
+function sim(){const t=+document.getElementById('thr').value;let bars='';for(let i=0;i<30;i++){const x=30+i*28,h=170*Math.exp(-((i-18)**2)/55)+25;bars+=`<rect x="${x}" y="${200-h}" width="20" height="${h}" rx="4" fill="${i*100/30>=t?'#ff9a3c':'#5a3a14'}"/>`}
+document.getElementById('sim').innerHTML=bars+`<line x1="${30+t*8.4}" y1="10" x2="${30+t*8.4}" y2="205" stroke="#fff3e0" stroke-width="2"/>`;
+document.getElementById('thrOut').textContent=`threshold ${t}% · flagged above the line (synthetic)`}
+document.getElementById('thr').oninput=sim;sim();
+</script></body></html>
