@@ -56,6 +56,6 @@ crypto:{t:'Crypto & quantum',s:'LSB · BSGS · Qiskit',x:'81%',y:'81%',d:'Crypto
 const map=document.getElementById('map'),detail=document.getElementById('detail');
 Object.entries(N).forEach(([k,n])=>{const b=document.createElement('button');b.className='node';b.style.left=n.x;b.style.top=n.y;b.innerHTML=`<b>${n.t}</b><span>${n.s}</span>`;b.onclick=()=>show(k,b);map.appendChild(b)});
 function show(k,btn){document.querySelectorAll('.node').forEach(x=>x.classList.remove('on'));btn.classList.add('on');const n=N[k];
-detail.innerHTML=`<h3>${n.t}</h3><p>${n.d}</p>`+n.items.map(i=>`<div class="item">${i[0]} &nbsp;<a href="https://github.com/amg00005/${i[1]}">Repo ↗</a>${i[2]?` &nbsp;<a href="https://amg00005.github.io/${i[2]}/">▶ Demo</a>`:''}</div>`).join('')}
+detail.innerHTML=`<h3>${n.t}</h3><p>${n.d}</p>`+n.items.map(i=>`<div class="item">${i[0]}</div>`).join('')}
 show('apis',document.querySelectorAll('.node')[3]);
 </script></body></html>
