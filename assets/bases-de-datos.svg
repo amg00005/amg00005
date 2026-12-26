@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="260" viewBox="0 0 940 260" role="img">
+<rect width="940" height="260" rx="18" fill="#171008"/>
+
+<text x="35" y="40" font-family="monospace" font-size="15" fill="#ffb347">DATABASES · RELATIONAL + NON-RELATIONAL</text>
+<rect x="35" y="60" width="420" height="160" rx="14" fill="#241708" stroke="#ffb347"/>
+<text x="60" y="95" font-family="monospace" font-size="17" fill="#fff3e0">MySQL · SQL</text>
+<text x="60" y="128" font-family="monospace" font-size="13" fill="#c9a876">users ──&lt; enrollments &gt;── courses</text>
+<text x="60" y="160" font-family="monospace" font-size="13" fill="#c9a876">FastAPI + Flask course platform</text>
+<text x="60" y="195" font-family="monospace" font-size="12" fill="#ffb347">SELECT · JOIN · GROUP BY</text>
+<rect x="485" y="60" width="420" height="160" rx="14" fill="#241708" stroke="#ff7a18"/>
+<text x="510" y="95" font-family="monospace" font-size="17" fill="#fff3e0">MongoDB · NoSQL</text>
+<text x="510" y="128" font-family="monospace" font-size="13" fill="#c9a876">{ "watch": ..., "price": ..., "stock": ... }</text>
+<text x="510" y="160" font-family="monospace" font-size="13" fill="#c9a876">Flask watch store · filters · cart · admin</text>
+<text x="510" y="195" font-family="monospace" font-size="12" fill="#ffb347">find · aggregate · index</text>
+<circle r="5" fill="#ffb347"><animateMotion dur="4s" repeatCount="indefinite" path="M455 140 H485"/></circle>
+</svg>
