@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/hero.svg" alt="Amaia Martin Grande operations center in orbital amber" width="100%">
+</p>
+
 **Data Science & Machine Learning Engineer | AI & Backend Development**
 
 I am a Data Science and Artificial Intelligence student, specialized in building end-to-end Machine Learning solutions and data-driven systems. My work focuses on transforming raw data into impactful, production-ready models that solve real business problems.
@@ -20,96 +24,34 @@ My workflow is based on:
 I focus on building solutions that are not only accurate, but also efficient, scalable, and aligned with business objectives.
 
 <p align="center">
-  <img src="assets/centro-operaciones.svg" alt="Amaia operations center: ML, backend, data, vision, crypto, DevOps, NLP and streaming nodes in orbit" width="100%">
-</p>
-
-<p align="center">
   <a href="https://www.linkedin.com/in/amaia-martin-grande-8aa3a82a2"><img src="assets/btn-linkedin.svg" alt="LinkedIn" height="42"></a>
-  <a href="#live-demos"><img src="assets/btn-demos.svg" alt="Live demos" height="42"></a>
+  <a href="#-live-demos"><img src="assets/btn-demos.svg" alt="Live demos" height="42"></a>
   <a href="https://github.com/amg00005?tab=repositories"><img src="assets/btn-repos.svg" alt="All repositories" height="42"></a>
 </p>
 
-<p align="center">
-  <img src="assets/pipeline.svg" alt="Animated ML pipeline: EDA, features, model, threshold, Docker, API" width="100%">
-</p>
+<p align="center"><img src="assets/pipeline.svg" alt="Animated ML pipeline" width="100%"></p>
 
-## 🛰️ Operations map
+<p align="center"><img src="assets/sec-proyectos.svg" alt="Operations map: project modules" width="100%"></p>
 
-Open a module to explore the projects behind it. Every project links to its repository, and six of them have a live demo you can open in the browser.
+Tap a module to open its repository. Modules marked **▶ DEMO** also have a live demo in the browser, linked below.
 
-<details>
-<summary><b>🤖 Machine Learning & NLP</b> — models, thresholds and business impact</summary>
+<table>
+<tr><td width="50%"><a href="https://github.com/amg00005/hotel-cancellation-xgboost"><img src="assets/card-hotel.svg" alt="hotel-cancellation-xgboost" width="100%"></a></td><td width="50%"><a href="https://github.com/amg00005/financial-sentiment-nlp"><img src="assets/card-sentiment.svg" alt="financial-sentiment-nlp" width="100%"></a></td></tr>
+<tr><td width="50%"><a href="https://github.com/amg00005/redes_neuronales"><img src="assets/card-redes.svg" alt="redes_neuronales" width="100%"></a></td><td width="50%"><a href="https://github.com/amg00005/course-platform-flask-fastapi"><img src="assets/card-cursos.svg" alt="course-platform-flask-fastapi" width="100%"></a></td></tr>
+<tr><td width="50%"><a href="https://github.com/amg00005/watch-store-flask-mongodb"><img src="assets/card-relojes.svg" alt="watch-store-flask-mongodb" width="100%"></a></td><td width="50%"><a href="https://github.com/amg00005/ecommerce-devops-monitoring"><img src="assets/card-devops.svg" alt="ecommerce-devops-monitoring" width="100%"></a></td></tr>
+<tr><td width="50%"><a href="https://github.com/amg00005/nyc-taxi-spark-kafka"><img src="assets/card-taxis.svg" alt="nyc-taxi-spark-kafka" width="100%"></a></td><td width="50%"><a href="https://github.com/amg00005/oceanic-airlines-shiny"><img src="assets/card-shiny.svg" alt="oceanic-airlines-shiny" width="100%"></a></td></tr>
+<tr><td width="50%"><a href="https://github.com/amg00005/UAX-efecto-invernadero"><img src="assets/card-robot.svg" alt="UAX-efecto-invernadero" width="100%"></a></td><td width="50%"><a href="https://github.com/amg00005/artificial_vision"><img src="assets/card-vision.svg" alt="artificial_vision" width="100%"></a></td></tr>
+<tr><td width="50%"><a href="https://github.com/amg00005/lsb-steganography"><img src="assets/card-lsb.svg" alt="lsb-steganography" width="100%"></a></td><td width="50%"><a href="https://github.com/amg00005/bsgs-vs-pollard-rho"><img src="assets/card-bsgs.svg" alt="bsgs-vs-pollard-rho" width="100%"></a></td></tr>
+<tr><td width="50%"><a href="https://github.com/amg00005/bloch-sphere-qiskit"><img src="assets/card-bloch.svg" alt="bloch-sphere-qiskit" width="100%"></a></td><td width="50%"><a href="https://github.com/amg00005/uax"><img src="assets/card-uax.svg" alt="uax" width="100%"></a></td></tr>
+</table>
 
-| Project | What it does |
-|---|---|
-| [Hotel cancellation prediction](https://github.com/amg00005/hotel-cancellation-xgboost) | XGBoost + Docker pipeline that predicts cancellations 30 days before arrival and proposes a retention gift per client |
-| [Financial sentiment NLP](https://github.com/amg00005/financial-sentiment-nlp) | Sentiment and emotion in financial text, Spanish and English, against market fear |
-| [Neural networks](https://github.com/amg00005/redes_neuronales) | From perceptron to MLP: EDA, baselines, LSTM/GRU and ensembles |
+<p align="center"><img src="assets/areas.svg" alt="Projects by area chart" width="100%"></p>
 
-</details>
+<p align="center"><img src="assets/sec-bases.svg" alt="Databases: MySQL and MongoDB" width="100%"></p>
 
-<details>
-<summary><b>⚙️ Backend & databases</b> — APIs, MySQL and MongoDB</summary>
+I have built with both worlds: **MySQL/SQL** for structured, relational data in the [course platform](https://github.com/amg00005/course-platform-flask-fastapi), and **MongoDB** for flexible documents in the [watch store](https://github.com/amg00005/watch-store-flask-mongodb).
 
-| Project | What it does |
-|---|---|
-| [EFIWII course platform](https://github.com/amg00005/course-platform-flask-fastapi) | Flask + FastAPI + **MySQL**: students, teachers and admins · [▶ demo](https://amg00005.github.io/course-platform-flask-fastapi/) |
-| [Lunaria watch store](https://github.com/amg00005/watch-store-flask-mongodb) | Flask + **MongoDB**: catalogue, filters, cart, users, admin panel and stats · [▶ demo](https://amg00005.github.io/watch-store-flask-mongodb/) |
-| [E-commerce DevOps monitoring](https://github.com/amg00005/ecommerce-devops-monitoring) | Monitoring with Elasticsearch/InfluxDB and a simulated AWS deployment · [▶ demo](https://amg00005.github.io/ecommerce-devops-monitoring/) |
-
-</details>
-
-<details>
-<summary><b>📡 Data engineering & visualization</b> — streaming, lakehouse and Shiny</summary>
-
-| Project | What it does |
-|---|---|
-| [NYC Taxi with Spark & Kafka](https://github.com/amg00005/nyc-taxi-spark-kafka) | Batch + real-time streaming of New York yellow taxi trips on a lakehouse architecture |
-| [Oceanic Airlines Shiny](https://github.com/amg00005/oceanic-airlines-shiny) | R Shiny app exploring route occupancy and profitability for a fictional airline |
-
-</details>
-
-<details>
-<summary><b>👁️ Computer vision & robotics</b></summary>
-
-| Project | What it does |
-|---|---|
-| [PiCar-X environmental robot](https://github.com/amg00005/UAX-efecto-invernadero) | Robot software for environmental waste inspection |
-| [Artificial vision](https://github.com/amg00005/artificial_vision) | Fruit image classification with computer vision |
-
-</details>
-
-<details>
-<summary><b>🔐 Cryptography & quantum computing</b></summary>
-
-| Project | What it does |
-|---|---|
-| [LSB steganography](https://github.com/amg00005/lsb-steganography) | Hide text inside an image changing only the last bit of each colour · [▶ demo](https://amg00005.github.io/lsb-steganography/) |
-| [BSGS vs Pollard Rho](https://github.com/amg00005/bsgs-vs-pollard-rho) | Two ways to solve the discrete logarithm: one spends memory, the other doesn't · [▶ demo](https://amg00005.github.io/bsgs-vs-pollard-rho/) |
-| [Bloch sphere with Qiskit](https://github.com/amg00005/bloch-sphere-qiskit) | Build any qubit state, apply H/X/Y/Z gates and watch it move · [▶ demo](https://amg00005.github.io/bloch-sphere-qiskit/) |
-
-</details>
-
-<details>
-<summary><b>🗄️ Course archive</b></summary>
-
-| Project | What it does |
-|---|---|
-| [UAX coursework](https://github.com/amg00005/uax) | Horse vs Human CNN, fraud clustering, clustered images and the AURIGA AI ethics project |
-
-</details>
-
-<p align="center">
-  <img src="assets/areas.svg" alt="Projects by area chart" width="100%">
-</p>
-
-## 🗃️ Databases: relational and non-relational
-
-I have built with both worlds: **MySQL/SQL** for structured, relational data in the course platform, and **MongoDB** for flexible documents in the watch store.
-
-<p align="center">
-  <img src="assets/bases-de-datos.svg" alt="MySQL relational schema and MongoDB document side by side" width="100%">
-</p>
+<p align="center"><img src="assets/bases-de-datos.svg" alt="MySQL relational schema and MongoDB document side by side" width="100%"></p>
 
 <details>
 <summary><b>See the two query styles</b></summary>
@@ -136,9 +78,9 @@ db.watches.aggregate([
 
 </details>
 
-## ▶ Live demos
+<p align="center"><img src="assets/sec-demos.svg" alt="Live demos" width="100%"></p>
 
-Open them straight in your browser, no installation:
+## ▶ Live demos
 
 - [EFIWII course platform](https://amg00005.github.io/course-platform-flask-fastapi/)
 - [Lunaria watch store](https://amg00005.github.io/watch-store-flask-mongodb/)
@@ -147,7 +89,7 @@ Open them straight in your browser, no installation:
 - [BSGS vs Pollard Rho](https://amg00005.github.io/bsgs-vs-pollard-rho/)
 - [Bloch sphere with Qiskit](https://amg00005.github.io/bloch-sphere-qiskit/)
 
-**Tech Stack & Skills**
+<p align="center"><img src="assets/sec-stack.svg" alt="Tech stack and currently" width="100%"></p>
 
 **Data & AI**: Machine Learning (XGBoost, Random Forest, SVM, Naive Bayes), data preprocessing & feature engineering, model optimization (GridSearchCV, SMOTE, threshold tuning), evaluation metrics (F1-score, ROC, Precision-Recall, ROI analysis)
 

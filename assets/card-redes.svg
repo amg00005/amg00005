@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="150" viewBox="0 0 460 150" role="img">
+<rect width="460" height="150" rx="18" fill="#171008"/>
+
+<rect x="8" y="8" width="444" height="134" rx="16" fill="#241708" stroke="#ffb347" stroke-width="2"/>
+<circle cx="34" cy="34" r="6" fill="#ffb347"><animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/></circle>
+<text x="52" y="40" font-family="monospace" font-size="12" fill="#c9a876">ML</text>
+<text x="28" y="82" font-family="monospace" font-size="20" font-weight="bold" fill="#fff3e0">🧠 Neural networks</text>
+<text x="28" y="112" font-family="monospace" font-size="14" fill="#c9a876">Perceptron → MLP · LSTM/GRU</text>
+<text x="432" y="128" text-anchor="end" font-family="monospace" font-size="18" fill="#ffb347">↗</text>
+</svg>
