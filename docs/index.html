@@ -1,61 +1,759 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Amaia Martin Grande · Operations Center</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Amaia Martin Grande — Data Science &amp; Machine Learning Engineer | AI &amp; Backend Development</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800;900&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0f14;--panel:#171008;--panel2:#241708;--amber:#ffb347;--orange:#ff9a3c;--cream:#fff3e0;--muted:#9aa7b8;--line:#5a3a14}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#e8edf5;font-family:Inter,Helvetica,Arial,sans-serif;font-size:15px}
-main{max-width:1080px;margin:auto;padding:28px 20px 56px}
-.kicker{color:var(--orange);font-family:ui-monospace,monospace;font-size:13px}
-h1{font-size:clamp(32px,5.5vw,52px);line-height:.98;margin:12px 0}h2{color:var(--orange);font-size:clamp(21px,3.4vw,31px);line-height:1.15;margin:8px 0 16px}
-p{color:var(--muted);line-height:1.5;margin:10px 0}.num{color:var(--orange);font-family:ui-monospace,monospace;font-weight:700;margin-right:20px}
-.step{color:#c7d0dd;margin:10px 0}h3.mono{font-family:ui-monospace,monospace;color:var(--orange);font-size:16px}
-.panel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:20px;margin:28px 0}
-.map{position:relative;height:430px;border:1px solid var(--line);border-radius:16px;background:radial-gradient(circle at 50% 50%,#2a1a08,#120b04 70%)}
-.map svg{position:absolute;inset:0;width:100%;height:100%}
-.node{position:absolute;transform:translate(-50%,-50%);background:#1d1206;border:1px solid var(--line);color:var(--cream);border-radius:14px;padding:10px 14px;text-align:center;cursor:pointer;font:inherit;min-width:132px}
-.node b{display:block;font-size:16px}.node span{color:var(--muted);font-size:12px}
-.node:hover,.node.on{border-color:var(--amber);box-shadow:0 0 0 2px #ffb34755}
-.detail h3{font-size:22px;margin:20px 0 6px}.item{border-top:1px solid var(--line);padding:11px 0;color:#dbe4ef}
-a{color:var(--amber);font-weight:700}
-@media(max-width:640px){.map{height:520px}.node{min-width:104px;padding:8px}.node b{font-size:13px}}
-</style></head><body><main>
-<div class="kicker">▸ dashboard: profile-systems</div>
-<h1>Amaia Martin Grande</h1>
-<h2>Data Science &amp; Machine Learning Engineer | AI &amp; Backend Development</h2>
-<p>I am a Data Science and Artificial Intelligence student, specialized in building end-to-end Machine Learning solutions and data-driven systems. My work focuses on transforming raw data into impactful, production-ready models that solve real business problems.</p>
-<p>I have developed complete ML pipelines — from data cleaning and feature engineering to model optimization and deployment — working with technologies such as Python, XGBoost, Docker, and modern backend frameworks like FastAPI and Flask.</p>
-<p>I thrive at the intersection of Machine Learning, software engineering, and business strategy. I don’t just train models — I design scalable solutions, evaluate their real-world impact, and integrate them into functional applications.</p>
-<h3 class="mono">My Approach: “From Model to Impact”</h3>
-<p>I believe that a good model is not enough. The real value lies in making it usable, interpretable, and economically meaningful.</p>
-<p>My workflow is based on:</p>
-<div class="step"><span class="num">01</span>Deep data understanding (EDA, null handling, outliers)</div>
-<div class="step"><span class="num">02</span>Robust feature engineering</div>
-<div class="step"><span class="num">03</span>Careful model selection and optimization (GridSearchCV, cross-validation)</div>
-<div class="step"><span class="num">04</span>Business-oriented evaluation (F1-score, ROI, decision thresholds)</div>
-<div class="step"><span class="num">05</span>Deployment-ready solutions (Docker, APIs, automated inference)</div>
+*{box-sizing:border-box}
+:root{--bg:#e9f1f6;--panel:#fff;--ink:#12222e;--muted:#55707f;--line:#c8dae4;--accent:#0b6fa4}
+@media(prefers-color-scheme:dark){:root{--bg:#0c151d;--panel:#13212c;--ink:#e6f0f5;--muted:#93aebc;--line:#27404f;--accent:#5ec2ec}}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Libre Franklin",system-ui,sans-serif;line-height:1.55;
+ padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font:inherit;cursor:pointer;min-height:2.4rem}
+a{color:var(--accent)}
+.wrap{max-width:1060px;margin:0 auto;padding:20px 16px 64px}
+.shell-head h1{font-size:clamp(1.6rem,4.5vw,2.4rem);font-weight:900;letter-spacing:-.02em;margin:8px 0 6px}
+.shell-head p{color:var(--muted);max-width:48rem;margin:0 0 8px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.facts span{border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 14px;font-size:.88rem;font-weight:600}
+.facts b{color:var(--accent)}
+.selector{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;background:var(--bg)}
+.selector button{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;
+ transition:border-color .18s,background-color .18s,transform .18s}
+.selector button:hover{border-color:var(--accent);transform:translateY(-1px)}
+.selector button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(11,111,164,.32)}
+@media(max-width:760px){.selector{position:static}.selector button{padding:6px 12px;font-size:.88rem}}
+@media(prefers-color-scheme:dark){.selector button[aria-pressed="true"]{color:#06222f}}
+.proto{margin:26px 0 8px}.proto[hidden]{display:none}
+.proto-label{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:10px}
+.proto-label h2{margin:0;font-size:1.25rem;font-weight:800}
+.proto-label span{color:var(--muted);font-size:.92rem}
+.frame{border-radius:16px;overflow:hidden;box-shadow:0 12px 36px rgba(10,40,60,.18)}
+.note{border:1.5px dashed var(--line);border-radius:12px;padding:14px 16px;margin-top:14px;background:var(--panel);font-size:.93rem}
+.note h3{margin:0 0 8px;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.note ul{margin:0;padding-left:1.15rem}.note li{margin:3px 0}
+.note .yes{color:#1c7a3d;font-weight:700}.note .no{color:#b3541e;font-weight:700}
+@media(prefers-color-scheme:dark){.note .yes{color:#6fd598}.note .no{color:#f0a169}}
+.decisions{margin-top:36px;border-top:2px solid var(--line);padding-top:18px}
+.decisions h2{font-size:1.3rem;font-weight:800;margin:0 0 10px}
+.decisions li{margin:6px 0;max-width:52rem}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
-<section class="panel">
-<h3 style="margin:0 0 6px;font-size:22px">Systems map — tap a node</h3>
-<p>How your pieces connect now that everything is uploaded: APIs talk to relational and document databases, models and pipelines feed them, demos expose them.</p>
-<div class="map" id="map">
-<svg viewBox="0 0 780 430" preserveAspectRatio="none"><g stroke="#ff7a18" stroke-opacity=".45" stroke-dasharray="5 7">
-<line x1="150" y1="85" x2="390" y2="70"/><line x1="390" y1="70" x2="630" y2="85"/><line x1="150" y1="85" x2="390" y2="215"/><line x1="630" y1="85" x2="390" y2="215"/><line x1="390" y1="70" x2="390" y2="215"/><line x1="390" y1="215" x2="150" y2="350"/><line x1="390" y1="215" x2="630" y2="350"/><line x1="150" y1="350" x2="390" y2="360"/><line x1="390" y1="360" x2="630" y2="350"/>
-<animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.6s" repeatCount="indefinite"/></g></svg>
-</div>
-<div class="detail" id="detail"></div>
-</section>
-</main>
-<script>
-const N={
-mysql:{t:'MySQL / SQL',s:'relational · EFIWII',x:'19%',y:'20%',d:'Relational database work: users, teachers, courses and enrollments with SQL joins.',items:[['EFIWII — Course Platform','course-platform-flask-fastapi','course-platform-flask-fastapi']]},
-ml:{t:'ML models',s:'XGBoost · NLP · NN',x:'50%',y:'16%',d:'Models evaluated by business impact: thresholds, F1 and ROI, not just accuracy.',items:[['Hotel Cancellation Prediction','hotel-cancellation-xgboost',''],['Financial Sentiment NLP','financial-sentiment-nlp',''],['Neural Networks','redes_neuronales','']]},
-mongo:{t:'MongoDB',s:'documents · Lunaria',x:'81%',y:'20%',d:'Non-relational document work: flexible product documents, filters, cart and admin stats.',items:[['Lunaria — Watch Store','watch-store-flask-mongodb','watch-store-flask-mongodb']]},
-apis:{t:'APIs & demos',s:'Flask · FastAPI · Pages',x:'50%',y:'50%',d:'The front door: Flask and FastAPI services, with six live demos on GitHub Pages so anyone can try the work, not just read it.',items:[['EFIWII — Course Platform','course-platform-flask-fastapi','course-platform-flask-fastapi'],['Lunaria — Watch Store','watch-store-flask-mongodb','watch-store-flask-mongodb'],['E-commerce DevOps & Monitoring','ecommerce-devops-monitoring','ecommerce-devops-monitoring']]},
-stream:{t:'Streaming & data',s:'Spark · Kafka · Shiny',x:'19%',y:'81%',d:'Batch and streaming data architecture, plus interactive visualization.',items:[['NYC Taxi — Spark & Kafka','nyc-taxi-spark-kafka',''],['Oceanic Airlines — Shiny','oceanic-airlines-shiny','']]},
-vision:{t:'Vision & robotics',s:'PiCar-X · fruit CV',x:'50%',y:'84%',d:'Computer vision and a robot that inspects its environment.',items:[['PiCar-X Environmental Robot','UAX-efecto-invernadero',''],['Artificial Vision','artificial_vision','']]},
-crypto:{t:'Crypto & quantum',s:'LSB · BSGS · Qiskit',x:'81%',y:'81%',d:'Cryptography and quantum computing, each with a browser demo.',items:[['LSB Steganography','lsb-steganography','lsb-steganography'],['BSGS vs Pollard Rho','bsgs-vs-pollard-rho','bsgs-vs-pollard-rho'],['Bloch Sphere — Qiskit','bloch-sphere-qiskit','bloch-sphere-qiskit']]}};
-const map=document.getElementById('map'),detail=document.getElementById('detail');
-Object.entries(N).forEach(([k,n])=>{const b=document.createElement('button');b.className='node';b.style.left=n.x;b.style.top=n.y;b.innerHTML=`<b>${n.t}</b><span>${n.s}</span>`;b.onclick=()=>show(k,b);map.appendChild(b)});
-function show(k,btn){document.querySelectorAll('.node').forEach(x=>x.classList.remove('on'));btn.classList.add('on');const n=N[k];
-detail.innerHTML=`<h3>${n.t}</h3><p>${n.d}</p>`+n.items.map(i=>`<div class="item">${i[0]}</div>`).join('')}
-show('apis',document.querySelectorAll('.node')[3]);
-</script></body></html>
+/* ===== shared variant scaffolding, themed by CSS vars ===== */
+.v{--a:#5ec2ec;--a2:#0b6fa4;--bgv:#08131f;--panelv:#0d1f31;--linev:#1d3a52;--inkv:#d7e9f4;--mutv:#7fa8c4;--track:#1d3a52;
+ background:var(--bgv);color:var(--inkv);padding:0 0 38px}
+.v .bar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:12px 18px;background:var(--panelv);
+ border-bottom:1px solid var(--linev);font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--mutv)}
+.v .bar .dot{width:12px;height:12px;border-radius:50%}
+.v .inner{padding:26px clamp(16px,4vw,42px) 0}
+.v .prompt{color:var(--a);font-family:"IBM Plex Mono",monospace;font-size:.92rem;margin:0 0 6px}
+.cursor{display:inline-block;width:9px;height:1.05em;background:var(--a);vertical-align:text-bottom;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.v .name{font-size:clamp(1.9rem,5.5vw,3rem);font-weight:900;letter-spacing:-.02em;margin:6px 0 2px;color:var(--namec,#f2f9fd)}
+.desc .d-headline{font-size:clamp(1.2rem,3.6vw,1.7rem);font-weight:800;letter-spacing:-.01em;line-height:1.2;margin:6px 0 14px;max-width:30em;color:var(--a)}
+.desc p{max-width:44rem;margin:0 0 12px;color:var(--mutv)}
+.desc p b,.desc li b{color:var(--inkv)}
+.desc h4.d-h{font-family:"IBM Plex Mono",monospace;color:var(--a);font-size:1rem;margin:26px 0 8px}
+.desc .workflow{margin:8px 0 12px;padding:0;list-style:none;max-width:44rem;counter-reset:wf}
+.desc .workflow li{counter-increment:wf;padding:7px 0 7px 2.4rem;position:relative;color:var(--mutv)}
+.desc .workflow li::before{content:counter(wf,decimal-leading-zero);position:absolute;left:0;top:7px;
+ font-family:"IBM Plex Mono",monospace;font-size:.82rem;font-weight:600;color:var(--a)}
+.pipe-flow{height:4px;border-radius:2px;margin:14px 2px 4px;max-width:44rem;
+ background:linear-gradient(90deg,var(--a) 0 50%,transparent 50%) 0 0/22px 4px repeat-x;animation:pipeflow 1.2s linear infinite}
+@keyframes pipeflow{to{background-position:22px 0}}
+.desc .stack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px;margin:10px 0 4px}
+.desc .stack-cell{border:1px solid var(--linev);background:var(--panelv);border-radius:12px;padding:14px 16px}
+.desc .stack-cell h5{margin:0 0 6px;font-size:.92rem;color:var(--inkv)}
+.desc .stack-cell p{margin:0;font-size:.9rem}
+.desc .currently{margin:6px 0 12px;padding-left:1.2rem;max-width:44rem;color:var(--mutv)}
+.desc .currently li{margin:4px 0}
+.desc .closing{font-weight:700;color:var(--inkv)}
+.navbtns{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0 6px}
+.navbtns button,.navbtns a.btn{border:1px solid var(--linev);background:var(--panelv);color:var(--inkv);border-radius:999px;
+ padding:9px 18px;font-weight:700;font-size:.92rem;text-decoration:none;display:inline-flex;align-items:center;min-height:2.4rem;
+ font-family:"IBM Plex Mono",monospace;transition:border-color .18s,transform .18s}
+.navbtns button:hover,.navbtns a.btn:hover{border-color:var(--a);transform:translateY(-1px)}
+.kpi-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:22px}
+.kpi{border:1px solid var(--linev);background:var(--panelv);border-radius:14px;padding:16px 18px}
+.kpi b{display:block;font-size:1.9rem;line-height:1;color:var(--namec,#f2f9fd);letter-spacing:-.02em}
+.kpi span{display:block;margin-top:7px;font-size:.83rem;color:var(--mutv);line-height:1.4}
+.kpi.db b{color:var(--a);font-size:1.25rem;padding-top:6px}
+.viz{margin-top:20px;border:1.5px solid var(--linev);background:var(--panelv);border-radius:14px;padding:18px 20px}
+.viz h4{margin:0 0 2px;font-size:1.05rem;color:var(--inkv)}
+.viz .sub{margin:0 0 14px;font-size:.87rem;color:var(--mutv);max-width:42rem}
+.seg{display:inline-flex;flex-wrap:wrap;border:1.5px solid var(--linev);border-radius:999px;overflow:hidden;margin-bottom:14px}
+.seg button{border:none;background:transparent;color:var(--inkv);padding:7px 16px;font-weight:700;font-size:.86rem}
+.seg button[aria-pressed="true"]{background:var(--a);color:#06222f}
+.bars{display:grid;gap:9px}
+.bar-row{display:grid;grid-template-columns:170px 1fr 2rem;align-items:center;gap:12px;width:100%;text-align:left;
+ background:none;border:none;color:inherit;padding:2px 0;min-height:2rem}
+.bar-row .bar-label{font-size:.88rem;font-weight:600;line-height:1.25}
+.bar-track{height:16px;border-radius:5px;background:var(--track);overflow:hidden;display:block}
+.bar-fill{display:block;height:100%;width:0;border-radius:5px;background:var(--a);transition:width .8s cubic-bezier(.22,.8,.3,1)}
+.bar-count{font-family:"IBM Plex Mono",monospace;font-weight:700;text-align:right}
+button.bar-row:hover .bar-label{text-decoration:underline}
+.viz-detail{margin:12px 0 0;font-size:.9rem;min-height:1.4em;color:var(--mutv)}
+.viz-detail b{color:var(--a)}
+@media(max-width:560px){.bar-row{grid-template-columns:110px 1fr 1.6rem;gap:8px}}
+.reveal-btn{border:1px solid var(--a);background:var(--a2);color:#fff;border-radius:12px;padding:13px 20px;font-weight:800;
+ font-size:1rem;width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;
+ margin-top:18px;font-family:"IBM Plex Mono",monospace;box-shadow:0 10px 26px rgba(0,0,0,.25);transition:transform .18s}
+.reveal-btn:hover{transform:translateY(-1px)}
+.panel[hidden]{display:none}
+.panel:not([hidden]){animation:panelIn .38s cubic-bezier(.22,.8,.3,1)}
+@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips button{border:1px solid var(--linev);background:var(--panelv);color:var(--mutv);border-radius:999px;
+ padding:6px 14px;font-weight:600;font-size:.88rem;font-family:"IBM Plex Mono",monospace}
+.chips button[aria-pressed="true"]{background:var(--a2);border-color:var(--a2);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:16px}
+.card{background:var(--panelv);border:1px solid var(--linev);border-radius:12px;padding:16px;
+ animation:cardIn .45s cubic-bezier(.22,.8,.3,1) both;transition:border-color .18s,transform .18s}
+.card:hover{border-color:var(--a);transform:translateY(-2px)}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card .area{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--a);text-transform:uppercase;letter-spacing:.08em}
+.card h4{margin:7px 0 6px;font-size:1.02rem;color:var(--namec,#f2f9fd);line-height:1.3}
+.card p{margin:0;font-size:.88rem;color:var(--mutv)}
+.card .stackline{font-family:"IBM Plex Mono",monospace;font-size:.76rem;color:var(--a);margin-top:10px}
+.card .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.card .links a{border:1px solid var(--linev);border-radius:999px;padding:6px 14px;font-size:.84rem;font-weight:700;
+ text-decoration:none;color:var(--inkv);font-family:"IBM Plex Mono",monospace;display:inline-flex;align-items:center;min-height:2.2rem}
+.card .links a:hover{border-color:var(--a)}
+.card .links a.demo{background:var(--a);border-color:var(--a);color:#06222f}
+.led{display:inline-block;width:9px;height:9px;border-radius:50%;background:#4ade80;color:#4ade80;margin-right:7px;animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 45%,transparent)}50%{box-shadow:0 0 0 6px transparent}}
+.legend{margin-top:16px;font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--mutv)}
+
+/* DB explorer */
+.db-project{display:inline-block;border:1.5px solid var(--a);color:var(--a);border-radius:999px;padding:2px 12px;
+ font-size:.8rem;font-weight:700;font-family:"IBM Plex Mono",monospace;margin-bottom:12px}
+.er-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:start}
+.er-table{border:1.5px solid var(--linev);border-radius:10px;overflow:hidden}
+.er-table h5{margin:0;padding:9px 13px;font-family:"IBM Plex Mono",monospace;font-size:.9rem;background:var(--a);color:#06222f}
+.er-table ul{list-style:none;margin:0;padding:8px 13px 11px;font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--mutv)}
+.er-table li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.er-table .tag{font-weight:700;color:var(--a)}
+.er-rel{margin:12px 0 0;font-family:"IBM Plex Mono",monospace;font-size:.84rem;color:var(--mutv)}
+.db-code{font-family:"IBM Plex Mono",monospace;font-size:.86rem;line-height:1.75;margin:0;padding:14px 16px;
+ border:1.5px solid var(--linev);border-radius:10px;background:rgba(0,0,0,.28);white-space:pre-wrap;word-break:break-word;color:var(--inkv)}
+.db-notes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.db-notes span{border:1px dashed var(--linev);border-radius:999px;padding:4px 12px;font-size:.82rem;color:var(--mutv)}
+.db-play{margin-top:18px;border-top:1.5px dashed var(--linev);padding-top:16px}
+.db-play h5{margin:0 0 10px;font-size:.95rem;color:var(--inkv)}
+.db-run{border:1.5px solid var(--a);background:var(--a);color:#06222f;border-radius:9px;padding:9px 20px;font-weight:800;
+ font-family:"IBM Plex Mono",monospace;font-size:.88rem;margin-top:12px}
+.db-result{margin-top:14px}.db-result[hidden]{display:none}
+.db-result table{width:100%;border-collapse:collapse;font-size:.88rem;font-family:"IBM Plex Mono",monospace}
+.db-result th,.db-result td{text-align:left;padding:8px 10px;border-top:1px solid var(--linev);color:var(--mutv)}
+.db-result th{border-top:none;font-size:.76rem;text-transform:uppercase;letter-spacing:.07em}
+.db-result tr.rowin{animation:cardIn .4s both}
+.db-links{margin-top:12px;font-size:.88rem}
+.db-links a{color:var(--a);font-weight:700}
+
+/* themes */
+.t-pro{background:radial-gradient(1100px 480px at 85% -10%,#123c5c 0%,transparent 60%),linear-gradient(180deg,#0a1a2b,#07111d 55%)}
+/* Centro de operaciones: 7 gamas completas, todo sale de estas variables */
+.t-ops{--a:#22d3ee;--a2:#0369a1;--on-a:#04263b;--on-a2:#ffffff;--bgv:#071626;--panelv:#0d2438;--linev:#1e425f;
+ --inkv:#dcecf7;--mutv:#93b4c9;--track:#1e425f;--namec:#f0f9ff;--ops-glow:rgba(34,211,238,.14);--ops-mapbg:#0a1e30;
+ --ops-nodebg:#102a42;--ops-nodeborder:#2a5878;--ops-hubbg:#0c3a54;--ops-link:#2f6d8f;--ops-codebg:rgba(2,12,22,.55);
+ --ops-codeink:#dcecf7;--ops-searchbg:rgba(2,12,22,.35);--ops-live:#4ade80;
+ background:radial-gradient(900px 420px at 85% -10%,var(--ops-glow),transparent 60%),var(--bgv)}
+.t-ops[data-palette="verde"]{--a:#2ee66b;--a2:#14532d;--on-a:#03150a;--on-a2:#eafff1;--bgv:#031007;--panelv:#071a0d;
+ --linev:#1d4d2a;--inkv:#d3f8dc;--mutv:#84c795;--track:#12351d;--namec:#eafff1;--ops-glow:rgba(46,230,107,.12);
+ --ops-mapbg:#04140a;--ops-nodebg:#082012;--ops-nodeborder:#256b3a;--ops-hubbg:#0d3319;--ops-link:#2f7d45;
+ --ops-codebg:rgba(0,0,0,.5);--ops-codeink:#d3f8dc;--ops-searchbg:rgba(0,0,0,.35);--ops-live:#2ee66b}
+.t-ops[data-palette="ambar"]{--a:#ff9830;--a2:#ff7800;--on-a:#1a1005;--on-a2:#1a1005;--bgv:#111217;--panelv:#181b1f;
+ --linev:#2c3235;--inkv:#d8d9da;--mutv:#9aa7b4;--track:#2c3235;--namec:#f2f4f5;--ops-glow:rgba(255,152,48,.12);
+ --ops-mapbg:#14171b;--ops-nodebg:#1b1e24;--ops-nodeborder:#4a4238;--ops-hubbg:#33210c;--ops-link:#6b5a44;
+ --ops-codebg:rgba(0,0,0,.4);--ops-codeink:#d8d9da;--ops-searchbg:rgba(0,0,0,.3);--ops-live:#73bf69}
+.t-ops[data-palette="violeta"]{--a:#c084fc;--a2:#7c3aed;--on-a:#2a0a4a;--on-a2:#ffffff;--bgv:#150826;--panelv:#20103a;
+ --linev:#40256b;--inkv:#eee6ff;--mutv:#bda8e6;--track:#33205a;--namec:#faf5ff;--ops-glow:rgba(192,132,252,.16);
+ --ops-mapbg:#1a0b30;--ops-nodebg:#261447;--ops-nodeborder:#55348c;--ops-hubbg:#3b1d66;--ops-link:#6d4aa8;
+ --ops-codebg:rgba(10,2,24,.55);--ops-codeink:#eee6ff;--ops-searchbg:rgba(10,2,24,.35);--ops-live:#f472b6}
+.t-ops[data-palette="claro"]{--a:#0b6fa4;--a2:#0b6fa4;--on-a:#ffffff;--on-a2:#ffffff;--bgv:#e8f2fa;--panelv:#ffffff;
+ --linev:#b9d6ea;--inkv:#12324a;--mutv:#3d647f;--track:#d3e6f3;--namec:#0b4d70;--ops-glow:rgba(11,111,164,.12);
+ --ops-mapbg:#f4f9fd;--ops-nodebg:#ffffff;--ops-nodeborder:#9cc4de;--ops-hubbg:#d9ecf8;--ops-link:#7fb2d1;
+ --ops-codebg:#0e2a3a;--ops-codeink:#d7e9f4;--ops-searchbg:#ffffff;--ops-live:#15803d}
+.t-ops[data-palette="rojo"]{--a:#ff7a66;--a2:#b91c1c;--on-a:#2b0d08;--on-a2:#ffffff;--bgv:#17181c;--panelv:#202228;
+ --linev:#3a3d46;--inkv:#eceef2;--mutv:#a7adb8;--track:#33363f;--namec:#fff5f2;--ops-glow:rgba(255,122,102,.13);
+ --ops-mapbg:#1b1c21;--ops-nodebg:#26282f;--ops-nodeborder:#4d4a4a;--ops-hubbg:#3d1f1a;--ops-link:#7a554c;
+ --ops-codebg:rgba(0,0,0,.45);--ops-codeink:#eceef2;--ops-searchbg:rgba(0,0,0,.3);--ops-live:#57cc7a}
+.t-ops[data-palette="sepia"]{--a:#e0aa4e;--a2:#b45309;--on-a:#2a1a05;--on-a2:#ffffff;--bgv:#1d140d;--panelv:#2a1e13;
+ --linev:#4d3823;--inkv:#f0e2cc;--mutv:#c4a87e;--track:#42301d;--namec:#fbf3e2;--ops-glow:rgba(224,170,78,.14);
+ --ops-mapbg:#231810;--ops-nodebg:#312214;--ops-nodeborder:#6b4c2a;--ops-hubbg:#453016;--ops-link:#8a6a3f;
+ --ops-codebg:rgba(12,7,3,.55);--ops-codeink:#f0e2cc;--ops-searchbg:rgba(12,7,3,.35);--ops-live:#a3c96b}
+.t-ops,.t-ops .bar,.t-ops .viz,.t-ops .kpi,.t-ops .card,.t-ops .sysmap,.t-ops .sys-node,.t-ops .stack-cell,
+.t-ops .toolbar,.t-ops .navbtns button,.t-ops .navbtns a.btn,.t-ops .chips button,.t-ops .reveal-btn,
+.t-ops .db-code,.t-ops .searchbox,.t-ops .er-table,.t-ops .empty{transition:background-color .35s,border-color .35s,color .35s}
+.t-ops .seg button[aria-pressed="true"],.t-ops .card .links a.demo,.t-ops .db-run,.t-ops .er-table h5,
+.t-ops .toggle[aria-pressed="true"]{color:var(--on-a)}
+.t-ops .reveal-btn,.t-ops .chips button[aria-pressed="true"]{color:var(--on-a2)}
+.t-ops .db-code{background:var(--ops-codebg);color:var(--ops-codeink)}
+.t-ops .searchbox{background:var(--ops-searchbg)}
+.t-ops .led{background:var(--ops-live);color:var(--ops-live)}
+.live{display:inline-flex;align-items:center;gap:8px;color:#73bf69}
+.live i{width:9px;height:9px;border-radius:50%;background:#73bf69;color:#73bf69;display:block;animation:pulse 2.4s infinite}
+.t-ops .live{color:var(--ops-live)}
+.t-ops .live i{background:var(--ops-live);color:var(--ops-live)}
+.sysmap{position:relative;height:400px;margin-top:6px;border:1px solid var(--linev);border-radius:12px;
+ background:radial-gradient(560px 300px at 50% 48%,var(--ops-glow),transparent 65%),var(--ops-mapbg);overflow:hidden}
+.sysmap svg{position:absolute;inset:0;width:100%;height:100%}
+.sysmap .link{stroke:var(--ops-link);stroke-width:1.6;stroke-dasharray:5 6;vector-effect:non-scaling-stroke;animation:dashmove 1.4s linear infinite}
+@keyframes dashmove{to{stroke-dashoffset:-22}}
+.sys-node{position:absolute;transform:translate(-50%,-50%);border:1.5px solid var(--ops-nodeborder);background:var(--ops-nodebg);color:var(--namec);
+ border-radius:13px;padding:10px 14px;text-align:center;max-width:44%;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.sys-node b{display:block;font-size:.95rem;line-height:1.2}
+.sys-node span{display:block;font-size:.74rem;color:var(--mutv);margin-top:3px;line-height:1.3}
+.sys-node:hover{border-color:var(--a)}
+.sys-node[aria-pressed="true"]{border-color:var(--a);background:var(--ops-hubbg);box-shadow:0 0 0 1.5px var(--a) inset}
+.sys-node.hub{border-color:var(--a);background:var(--ops-hubbg)}
+.sys-detail{margin-top:14px}.sys-detail h4{margin:0 0 6px;color:var(--namec)}
+.sys-detail p{margin:4px 0;color:var(--mutv)}
+.sys-detail ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.sys-detail li{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;border-top:1px solid var(--linev);padding-top:8px;color:var(--inkv)}
+.sys-detail a{color:var(--a);font-weight:700;font-size:.88rem}
+/* selector de gamas (fuera del marco, con los colores de la página) */
+.pal-bar{border:1.5px solid var(--line);background:var(--panel);border-radius:16px;padding:16px 18px 14px;margin-bottom:14px}
+.pal-bar h3{margin:0 0 4px;font-size:1.05rem;font-weight:800}
+.pal-bar .pal-sub{margin:0 0 14px;color:var(--muted);font-size:.9rem;max-width:46rem}
+.pal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px}
+.pal-card{text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:13px;
+ padding:11px 12px 10px;transition:border-color .18s,transform .18s}
+.pal-card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.pal-card[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1.5px var(--accent) inset}
+.pal-card b{display:block;font-size:.95rem;line-height:1.25}
+.pal-card .pal-vibe{display:block;font-size:.78rem;color:var(--muted);margin:2px 0 9px;line-height:1.35}
+.pal-swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.pal-sw{display:block}
+.pal-sw i{display:block;height:24px;border-radius:6px;border:1px solid rgba(128,128,128,.35)}
+.pal-sw code{display:block;font-family:"IBM Plex Mono",monospace;font-size:.58rem;margin-top:4px;color:var(--muted);letter-spacing:-.02em}
+.pal-status{margin:12px 0 0;font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--accent);font-weight:700}
+@media(max-width:560px){.pal-grid{grid-template-columns:repeat(2,1fr)}.pal-card{padding:10px}.pal-sw code{font-size:.52rem}}
+@media(max-width:640px){.sysmap{height:440px}.sys-node{padding:8px 9px;max-width:42%}.sys-node b{font-size:.82rem}.sys-node span{display:none}}
+.t-lab{--a:#2dd4bf;--a2:#0d9488;--bgv:#0b1526;--panelv:#16233a;--linev:#2b3f5c;--inkv:#e2e8f0;--mutv:#94a3b8;--track:#263449;--namec:#f8fafc;
+ background:linear-gradient(180deg,#0b1526,#0d1b31)}
+.demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:20px}
+.demo-btn{text-align:left;border:1px solid var(--linev);background:var(--panelv);color:var(--inkv);border-radius:14px;
+ padding:16px;transition:border-color .18s,transform .18s}
+.demo-btn:hover{border-color:var(--a);transform:translateY(-2px)}
+.demo-btn[aria-pressed="true"]{border-color:var(--a);box-shadow:0 0 0 1.5px var(--a) inset}
+.demo-btn .demo-cmd{display:block;font-family:"IBM Plex Mono",monospace;font-size:.76rem;color:var(--a);margin-bottom:7px}
+.demo-btn b{display:block;font-size:1.05rem;margin-bottom:4px}
+.demo-btn .d{font-size:.86rem;color:var(--mutv)}
+.lab-out{margin-top:14px;border:1.5px solid var(--linev);background:rgba(0,0,0,.3);border-radius:14px;padding:18px 20px}
+.lab-out h4{margin:0 0 8px;font-family:"IBM Plex Mono",monospace;color:var(--a);font-size:.95rem}
+.lab-log{font-family:"IBM Plex Mono",monospace;font-size:.86rem;line-height:1.9;color:var(--mutv);margin:0;white-space:pre-wrap;word-break:break-word}
+.t-crt{--a:#2ee66b;--a2:#0a3319;--bgv:#020b05;--panelv:#04150a;--linev:#1d5c33;--inkv:#c8ffd9;--mutv:#7dc98f;--track:#0d2b16;--namec:#eafff1;
+ font-family:"IBM Plex Mono",monospace;position:relative}
+.t-crt::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
+.t-crt .inner{position:relative;z-index:1}
+.t-crt .name{text-shadow:0 0 14px rgba(46,230,107,.45);font-weight:600}
+.t-crt .desc .d-headline{font-size:clamp(1rem,3vw,1.35rem);font-weight:600}
+.t-crt .desc p,.t-crt .desc .workflow li,.t-crt .desc .currently{color:#a9e8bc}
+.t-crt .desc h4.d-h{color:#ffd98a}.t-crt .desc h4.d-h::before{content:"## "}
+.t-crt .reveal-btn{color:#eafff1}
+.t-crt .seg button[aria-pressed="true"],.t-crt .card .links a.demo,.t-crt .db-run,.t-crt .er-table h5{color:#03150a}
+.cmdline{display:flex;flex-wrap:wrap;align-items:center;gap:10px;border:1px solid var(--linev);background:#000;
+ border-radius:8px;padding:10px 14px;margin-top:18px}
+.cmdline .ps1{color:var(--a);white-space:nowrap}
+.cmdline input{flex:1 1 150px;min-width:0;background:none;border:none;outline:none;color:#eafff1;font:inherit;caret-color:var(--a)}
+.cmdline button{border:1px solid var(--a);background:#0a3319;color:#eafff1;border-radius:6px;padding:6px 14px;font-family:inherit}
+.cmd-hints{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cmd-hints button{border:1px dashed var(--linev);background:none;color:var(--mutv);border-radius:999px;padding:5px 13px;font-family:inherit;font-size:.82rem}
+.cmd-hints button:hover{color:#eafff1;border-color:var(--a)}
+.term-out{font-size:.86rem;line-height:1.85;white-space:pre-wrap;word-break:break-word;margin:14px 0 0;color:#a9e8bc}
+.term-out .blocks{color:var(--a);letter-spacing:1px;text-shadow:0 0 8px rgba(46,230,107,.5)}
+.term-out .amber{color:#ffd98a}
+.contrib{display:grid;grid-template-columns:repeat(28,1fr);gap:3px;margin-top:8px}
+.contrib i{aspect-ratio:1;border-radius:2px;background:#0d2b16;display:block}
+.contrib i.l1{background:#14532d}.contrib i.l2{background:#1c9a4d}.contrib i.l3{background:#2ee66b}
+.contrib i.snake{background:#ffd98a;box-shadow:0 0 0 2px #b98a1e}
+.illus{display:inline-block;border:1.5px dashed var(--a);color:var(--a);border-radius:999px;padding:1px 10px;
+ font-size:.74rem;font-weight:700;margin-left:8px;font-family:"IBM Plex Mono",monospace;vertical-align:middle}
+.t-atlas{--a:#0b6fa4;--a2:#0b6fa4;--bgv:#f2f8fc;--panelv:rgba(255,255,255,.85);--linev:#b9d6e6;--inkv:#0e2a3a;--mutv:#33586c;--track:#dcecf5;--namec:#0b4d70;
+ background-image:linear-gradient(#dcecf5 1px,transparent 1px),linear-gradient(90deg,#dcecf5 1px,transparent 1px);
+ background-size:44px 44px}
+.t-atlas .bar{background:rgba(255,255,255,.7)}
+.t-atlas .seg button[aria-pressed="true"],.t-atlas .card .links a.demo,.t-atlas .db-run{color:#fff}
+.t-atlas .er-table h5{color:#fff}
+.t-atlas .db-code{background:#0e2a3a;color:#d7e9f4}
+.t-atlas .card{background:#fff}
+.bento-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:22px}
+.bento-actions a{text-align:left;border:1px solid var(--linev);background:#fff;color:var(--inkv);border-radius:16px;
+ padding:18px;text-decoration:none;display:block;transition:border-color .18s,transform .18s}
+.bento-actions a:hover{border-color:var(--a);transform:translateY(-2px)}
+.bento-actions b{display:block;font-size:1.08rem;margin-bottom:4px}
+.bento-actions span{color:var(--mutv);font-size:.88rem}
+
+kbd{border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 6px;font-family:"IBM Plex Mono",monospace;font-size:.85em;background:var(--panel)}
+.toolbar{display:grid;gap:12px;margin-top:16px;border:1px solid var(--linev);background:var(--panelv);border-radius:14px;padding:16px}
+.toolbar .row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.searchbox{flex:1 1 220px;display:flex;gap:8px;align-items:center;border:1.5px solid var(--linev);border-radius:999px;padding:8px 14px;background:rgba(0,0,0,.18)}
+.t-atlas .searchbox{background:#fff}
+.searchbox input{flex:1;min-width:0;background:none;border:none;outline:none;color:var(--inkv);font:inherit}
+.toolbar select{background:var(--panelv);color:var(--inkv);border:1.5px solid var(--linev);border-radius:999px;padding:8px 12px;font:inherit;font-size:.9rem}
+.toggle{border:1px solid var(--linev);background:transparent;color:var(--mutv);border-radius:999px;padding:7px 14px;font-weight:700;font-family:"IBM Plex Mono",monospace;font-size:.85rem}
+.toggle[aria-pressed="true"]{background:var(--a);color:#06222f;border-color:var(--a)}
+.t-atlas .toggle[aria-pressed="true"]{color:#fff}
+.result-count{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--a);font-weight:700}
+.empty{border:1.5px dashed var(--linev);border-radius:12px;padding:22px;text-align:center;color:var(--mutv);margin-top:16px}
+.card .preview{margin-top:12px;border-top:1px dashed var(--linev);padding-top:11px;font-size:.86rem;color:var(--mutv)}
+.card .preview[hidden]{display:none}
+.card .preview b{color:var(--a)}
+.preview-btn{border:none;background:none;color:var(--a);font-weight:700;padding:6px 0;font-size:.86rem;font-family:"IBM Plex Mono",monospace}
+.qb{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:11px;margin:14px 0}
+.qb label{display:grid;gap:6px;font-size:.82rem;font-weight:700;color:var(--mutv)}
+.qb select{background:var(--panelv);color:var(--inkv);border:1.5px solid var(--linev);border-radius:10px;padding:10px;font:inherit}
+.sim-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:center}
+@media(max-width:640px){.sim-grid{grid-template-columns:1fr}}
+.sim-grid input[type=range]{width:100%;accent-color:var(--a);height:2rem}
+.sim-nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sim-nums div{border:1px solid var(--linev);border-radius:12px;padding:13px}
+.sim-nums b{display:block;font-size:1.55rem;color:var(--namec,#f2f9fd)}
+.sim-nums span{font-size:.8rem;color:var(--mutv)}
+.illus-tag{display:inline-block;border:1.5px dashed var(--a);color:var(--a);border-radius:999px;padding:2px 11px;font-size:.76rem;font-weight:700;font-family:"IBM Plex Mono",monospace;margin-bottom:10px}
+.palette-back{position:fixed;inset:0;background:rgba(4,12,20,.62);z-index:60;display:grid;place-items:start center;padding:12vh 16px 16px}
+.palette-back[hidden]{display:none}
+.palette{width:min(620px,100%);background:var(--panel);color:var(--ink);border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.4);overflow:hidden}
+.palette input{width:100%;border:none;outline:none;padding:18px 20px;font:inherit;font-size:1.05rem;background:transparent;color:var(--ink)}
+.palette ul{list-style:none;margin:0;padding:8px;max-height:46vh;overflow:auto;border-top:1px solid var(--line)}
+.palette li button{width:100%;text-align:left;border:none;background:none;color:var(--ink);border-radius:11px;padding:11px 13px;display:flex;justify-content:space-between;gap:14px}
+.palette li button:hover,.palette li button.sel{background:var(--bg)}
+.palette small{color:var(--muted)}
+.theme-btn{margin-top:16px}
+.t-atlas.atlas-dark{--a:#5ec2ec;--a2:#0b6fa4;--bgv:#0a1a2b;--panelv:#0d1f31;--linev:#1d3a52;--inkv:#d7e9f4;--mutv:#93aebc;--track:#1d3a52;--namec:#f2f9fd;background-image:linear-gradient(#16324a 1px,transparent 1px),linear-gradient(90deg,#16324a 1px,transparent 1px)}
+.t-atlas.atlas-dark .card,.t-atlas.atlas-dark .bento-actions a{background:#0d1f31;color:var(--inkv)}
+.t-atlas.atlas-dark .bar{background:rgba(13,31,49,.85)}
+.t-atlas.atlas-dark .searchbox{background:rgba(0,0,0,.25)}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .cursor,.pipe-flow,.led,.live i,.sysmap .link{animation:none!important}
+ .panel:not([hidden]),.card,.db-result tr.rowin{animation:none}
+ .bar-fill{transition:none}
+ .t-ops,.t-ops .bar,.t-ops .viz,.t-ops .card,.t-ops .sysmap,.t-ops .sys-node,.pal-card{transition:none}
+ .card:hover,.navbtns button:hover,.navbtns a.btn:hover,.demo-btn:hover,.bento-actions a:hover,.selector button:hover{transform:none}
+}
+
+/* ===== standalone GitHub Pages: solo Centro de operaciones, texto a todo el ancho ===== */
+body{background:#111217}
+.frame{border-radius:0;box-shadow:none;min-height:100vh}
+.v .inner{padding:28px clamp(18px,4vw,56px) 0}
+.desc p,.desc .workflow,.desc .currently,.desc .d-headline,.pipe-flow,.viz .sub{max-width:none}
+</style>
+</head>
+<body>
+<div id="mount"></div>
+<script>var DESC={
+ headline:"Data Science & Machine Learning Engineer | AI & Backend Development",
+ paras:[
+  "I am a Data Science and Artificial Intelligence student, specialized in building end-to-end Machine Learning solutions and data-driven systems. My work focuses on transforming raw data into impactful, production-ready models that solve real business problems.",
+  "I have developed complete ML pipelines — from data cleaning and feature engineering to model optimization and deployment — working with technologies such as Python, XGBoost, Docker, and modern backend frameworks like FastAPI and Flask.",
+  "I thrive at the intersection of Machine Learning, software engineering, and business strategy. I don’t just train models — I design scalable solutions, evaluate their real-world impact, and integrate them into functional applications."],
+ approachTitle:"My Approach: “From Model to Impact”",
+ approachIntro:"I believe that a good model is not enough. The real value lies in making it usable, interpretable, and economically meaningful.",
+ workflowLead:"My workflow is based on:",
+ workflow:["Deep data understanding (EDA, null handling, outliers)","Robust feature engineering",
+  "Careful model selection and optimization (GridSearchCV, cross-validation)",
+  "Business-oriented evaluation (F1-score, ROI, decision thresholds)",
+  "Deployment-ready solutions (Docker, APIs, automated inference)"],
+ approachClose:"I focus on building solutions that are not only accurate, but also efficient, scalable, and aligned with business objectives.",
+ stackTitle:"Tech Stack & Skills",
+ stack:[
+  ["Data & AI","Machine Learning (XGBoost, Random Forest, SVM, Naive Bayes), data preprocessing & feature engineering, model optimization (GridSearchCV, SMOTE, threshold tuning), evaluation metrics (F1-score, ROC, Precision-Recall, ROI analysis)."],
+  ["Backend & Engineering","Python, FastAPI & Flask, REST API development, modular architecture design."],
+  ["Databases — relational & non-relational","Relational: MySQL & SQL — schema design, tables, keys and joins in EFIWII, my Flask + FastAPI course platform. Non-relational: MongoDB — document modelling and queries in Lunaria, my Flask watch store. I choose the paradigm that fits the data, not the other way round."],
+  ["Data & Tools","Pandas, NumPy, Scikit-learn, Spark & Kafka, Docker (training & inference pipelines)."],
+  ["Visualization","Data visualization & BI concepts, Shiny (R)."]],
+ currentlyTitle:"Currently",
+ currently:["Completing my degree in Data Science & AI",
+  "Improving ML models and exploring advanced optimization techniques",
+  "Building APIs and scalable backend systems",
+  "Learning Data Visualization & Business Intelligence with Shiny"],
+ closing:"✦ I am passionate about turning data into intelligent systems that create real value."};
+
+var AREAS=[["all","All"],["ml","Machine Learning & NLP"],["backend","Backend, APIs & Databases"],
+ ["data","Data Engineering & Viz"],["vision","Vision & Robotics"],["crypto","Crypto & Quantum"],["archive","Degree archive"]];
+var AREA_LABEL={};AREAS.forEach(function(a){AREA_LABEL[a[0]]=a[1]});
+var GH="https://github.com/amg00005/",PAGES="https://amg00005.github.io/";
+var PROJECTS=[
+ {repo:"hotel-cancellation-xgboost",title:"Hotel Cancellations — XGBoost + Docker",area:"ml",stack:"XGBoost · Docker · train / inference / evaluate",
+  blurb:"Predicting which hotel bookings will cancel, packaged end to end: training, inference and evaluation entry points, containerised with Docker."},
+ {repo:"financial-sentiment-nlp",title:"Financial Sentiment NLP (ES/EN)",area:"ml",stack:"NLP · sentiment & emotion · ES/EN",
+  blurb:"Sentiment and emotion analysis on financial texts in Spanish and English. Pair project."},
+ {repo:"redes_neuronales",title:"Neural Networks — Técnicas Reunidas",area:"ml",stack:"Perceptron · MLP · notebooks · ULAB",
+  blurb:"Industry project with Técnicas Reunidas / ULAB: from perceptron and MLP theory to the working notebooks."},
+ {repo:"course-platform-flask-fastapi",title:"EFIWII — Course Platform",area:"backend",demo:true,stack:"Flask · FastAPI · MySQL (relational)",
+  blurb:"Course platform with a Flask + FastAPI backend on a relational MySQL database: users, courses and enrolments with keys and joins. Live demo."},
+ {repo:"watch-store-flask-mongodb",title:"Lunaria — Watch Store",area:"backend",demo:true,stack:"Flask · MongoDB (non-relational)",
+  blurb:"Fictional watch store backed by MongoDB: products modelled as flexible documents behind a Flask interface. Live demo."},
+ {repo:"ecommerce-devops-monitoring",title:"E-commerce DevOps & Monitoring",area:"backend",demo:true,stack:"Elasticsearch · InfluxDB · AWS (simulated)",
+  blurb:"Monitoring and deployment of an online store: observability with Elasticsearch and InfluxDB, simulated AWS deployment. Team project, live demo."},
+ {repo:"nyc-taxi-spark-kafka",title:"NYC Taxi — Spark + Kafka",area:"data",stack:"Spark · Kafka · lakehouse · batch + streaming",
+  blurb:"Batch and streaming pipelines over New York taxi trips with Spark and Kafka, in a lakehouse architecture."},
+ {repo:"oceanic-airlines-shiny",title:"Oceanic Airlines — R Shiny",area:"data",stack:"R · Shiny · data visualization",
+  blurb:"Interactive Shiny app to explore the routes of a fictional airline."},
+ {repo:"UAX-efecto-invernadero",title:"PiCar-X Environmental Robot",area:"vision",stack:"Robotics · computer vision · Python",
+  blurb:"Robotics final project: a PiCar-X robot inspecting its surroundings for the greenhouse-effect practice."},
+ {repo:"artificial_vision",title:"Artificial Vision — Fruit Classification",area:"vision",stack:"Computer vision · image classification",
+  blurb:"Artificial-vision coursework classifying fruit from images."},
+ {repo:"lsb-steganography",title:"LSB Steganography",area:"crypto",demo:true,stack:"Cryptography · LSB · browser demo",
+  blurb:"Hiding messages inside images with least-significant-bit steganography. Try it in the browser demo."},
+ {repo:"bsgs-vs-pollard-rho",title:"BSGS vs Pollard Rho",area:"crypto",demo:true,stack:"Discrete logarithm · animated demo",
+  blurb:"Baby-step giant-step against Pollard’s rho on the discrete logarithm problem, with an animated demo."},
+ {repo:"bloch-sphere-qiskit",title:"Bloch Sphere — Qiskit",area:"crypto",demo:true,stack:"Quantum · Qiskit · interactive demo",
+  blurb:"A qubit on the Bloch sphere with Qiskit, with an interactive demo to rotate and measure it."},
+ {repo:"uax",title:"UAX — Degree Archive",area:"archive",stack:"Notebooks · clustering · CNN · AURIGA",
+  blurb:"Archive container from the degree: Horse vs Human, fraud clustering, clustered image and the AURIGA report."}];
+function countBy(key){var c={};PROJECTS.forEach(function(p){c[p[key]]=(c[p[key]]||0)+1});return c}
+var AREA_COUNTS=countBy("area"),DEMO_COUNT=PROJECTS.filter(function(p){return p.demo}).length;
+function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
+function link(href,text,cls){var a=el("a",cls,text);a.href=href;a.target="_blank";a.rel="noopener";return a}
+var REDUCED=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- shared builders ---------- */
+function buildDesc(prefix){
+ var d=el("div","desc");
+ d.appendChild(el("p","d-headline",DESC.headline));
+ DESC.paras.forEach(function(t){d.appendChild(el("p",null,t))});
+ var ah=el("h4","d-h",DESC.approachTitle);ah.id=prefix+"-approach";d.appendChild(ah);
+ d.appendChild(el("p",null,DESC.approachIntro));
+ d.appendChild(el("p",null,DESC.workflowLead));
+ var wf=el("ol","workflow");
+ DESC.workflow.forEach(function(t){wf.appendChild(el("li",null,t))});
+ d.appendChild(wf);
+ var flow=el("div","pipe-flow");flow.setAttribute("aria-hidden","true");d.appendChild(flow);
+ d.appendChild(el("p",null,DESC.approachClose));
+ var sh=el("h4","d-h",DESC.stackTitle);sh.id=prefix+"-stack";d.appendChild(sh);
+ var grid=el("div","stack-grid");
+ DESC.stack.forEach(function(pair){var c=el("div","stack-cell");
+  c.appendChild(el("h5",null,pair[0]));c.appendChild(el("p",null,pair[1]));grid.appendChild(c)});
+ d.appendChild(grid);
+ var ch=el("h4","d-h",DESC.currentlyTitle);ch.id=prefix+"-currently";d.appendChild(ch);
+ var cur=el("ul","currently");
+ DESC.currently.forEach(function(t){cur.appendChild(el("li",null,t))});
+ d.appendChild(cur);
+ d.appendChild(el("p","closing",DESC.closing));
+ return d;
+}
+function navBtns(prefix,extra){
+ var nav=el("div","navbtns");
+ [["Approach ↓",prefix+"-approach"],["Stack & databases ↓",prefix+"-stack"],["Currently ↓",prefix+"-currently"]]
+ .forEach(function(pair){var b=el("button",null,pair[0]);b.type="button";
+  b.addEventListener("click",function(){var t=document.getElementById(pair[1]);
+   if(t)t.scrollIntoView({behavior:REDUCED?"auto":"smooth",block:"start"})});nav.appendChild(b)});
+ if(extra)extra(nav);
+ nav.appendChild(link(GH.replace(/\/$/,""),"GitHub ↗","btn"));
+ return nav;
+}
+function kpis(){
+ var s=el("div","kpi-strip");s.setAttribute("aria-label","Profile in numbers");
+ [[String(PROJECTS.length),"public project repos, counted from the real inventory"],
+  [String(DEMO_COUNT),"live demos on GitHub Pages — try them, don’t just read them"],
+  ["MySQL / SQL","relational — EFIWII course platform (Flask + FastAPI)"],
+  ["MongoDB","non-relational — Lunaria watch store (Flask)"]]
+ .forEach(function(pair,i){var k=el("div","kpi"+(i>1?" db":""));
+  k.appendChild(el("b",null,pair[0]));k.appendChild(el("span",null,pair[1]));s.appendChild(k)});
+ return s;
+}
+function chartViz(onPick){
+ var box=el("div","viz");
+ box.appendChild(el("h4",null,"Projects by area"));
+ box.appendChild(el("p","sub","Real counts from the "+PROJECTS.length+" public repos. Tap a bar to see its count."));
+ var bars=el("div","bars"),detail=el("p","viz-detail");
+ var max=Math.max.apply(null,Object.keys(AREA_COUNTS).map(function(k){return AREA_COUNTS[k]}));
+ AREAS.slice(1).forEach(function(pair){
+  var n=AREA_COUNTS[pair[0]]||0;
+  var row=el("button","bar-row");row.type="button";
+  row.appendChild(el("span","bar-label",pair[1]));
+  var track=el("span","bar-track"),fill=el("span","bar-fill");
+  fill.dataset.w=(n/max*100)+"%";track.appendChild(fill);row.appendChild(track);
+  row.appendChild(el("span","bar-count",String(n)));
+  row.addEventListener("click",function(){
+   detail.innerHTML="";var b=el("b",null,pair[1]);detail.appendChild(b);
+   detail.appendChild(document.createTextNode(" — "+n+" public repo"+(n===1?"":"s")+"."));
+   if(onPick)onPick(pair[0]);});
+  bars.appendChild(row);});
+ box.appendChild(bars);box.appendChild(detail);
+ var fills={};bars.querySelectorAll(".bar-row").forEach(function(r,i){fills[AREAS[i+1][0]]={fill:r.querySelector(".bar-fill"),count:r.querySelector(".bar-count")}});
+ box._update=function(list){
+  var c={};list.forEach(function(p){c[p.area]=(c[p.area]||0)+1});
+  var m=Math.max(1,Math.max.apply(null,Object.keys(c).map(function(k){return c[k]}).concat([0])));
+  Object.keys(fills).forEach(function(k){var n=c[k]||0;fills[k].count.textContent=String(n);fills[k].fill.style.width=(n/m*100)+"%"});
+  detail.innerHTML="";var b=el("b",null,"En vivo: "+list.length+" de "+PROJECTS.length);
+  detail.appendChild(b);detail.appendChild(document.createTextNode(" proyectos con los filtros actuales."));
+ };
+ box._animate=function(){box.querySelectorAll(".bar-fill").forEach(function(f,i){
+  setTimeout(function(){f.style.width=f.dataset.w},REDUCED?0:90*i)})};
+ return box;
+}
+function dbExplorer(){
+ var box=el("div","viz db-explorer");
+ box.appendChild(el("h4",null,"Databases — relational & non-relational"));
+ box.appendChild(el("p","sub","Constructor de consultas: elige tabla o colección, filtro y orden; el código SQL / Mongo se genera en vivo y «Run» muestra el resultado. Datos de ejemplo, marcados ilustrativos — los reales viven en EFIWII y Lunaria."));
+ var seg=el("div","seg");seg.setAttribute("role","group");seg.setAttribute("aria-label","Choose database paradigm");
+ var bSql=el("button",null,"Relational · MySQL");bSql.type="button";
+ var bMongo=el("button",null,"Non-relational · MongoDB");bMongo.type="button";
+ seg.appendChild(bSql);seg.appendChild(bMongo);box.appendChild(seg);
+ var body=el("div");box.appendChild(body);
+ var SQL={
+  enrolments:{cols:["name","title","progress"],rows:[["Lucía","Machine Learning",82],["Marco","FastAPI APIs",64],["Sofía","SQL from zero",91],["Diego","Docker basics",38],["Ana","Machine Learning",57]],
+   filters:[["all","Sin filtro",""],["gt50","progress > 50","progress > 50"],["ml","title = 'Machine Learning'","title = 'Machine Learning'"]],
+   orders:[["progress DESC","progress ↓"],["progress ASC","progress ↑"],["name ASC","name A–Z"]],
+   from:"enrolments e\nJOIN users u   ON u.id = e.user_id\nJOIN courses c ON c.id = e.course_id",
+   select:"u.name, c.title, e.progress"},
+  users:{cols:["name","email","role"],rows:[["Lucía","lucia@example.com","student"],["Marco","marco@example.com","student"],["Sofía","sofia@example.com","instructor"],["Diego","diego@example.com","student"]],
+   filters:[["all","Sin filtro",""],["student","role = 'student'","role = 'student'"],["instructor","role = 'instructor'","role = 'instructor'"]],
+   orders:[["name ASC","name A–Z"],["role ASC","role"]],from:"users",select:"name, email, role"},
+  courses:{cols:["title","level","price"],rows:[["Machine Learning","advanced",120],["FastAPI APIs","intermediate",80],["SQL from zero","beginner",45],["Docker basics","beginner",50]],
+   filters:[["all","Sin filtro",""],["beginner","level = 'beginner'","level = 'beginner'"],["cheap","price < 100","price < 100"]],
+   orders:[["price ASC","price ↑"],["price DESC","price ↓"],["title ASC","title A–Z"]],from:"courses",select:"title, level, price"}};
+ var WATCHES=[["Lunaria Chrono 38","eclipse",249,"automatic"],["Lunaria Meridian","meridian",289,"automatic"],["Lunaria Alba","alba",199,"quartz"],["Lunaria Nocturne","eclipse",340,"automatic"],["Lunaria Sol","alba",165,"quartz"]];
+ function sel(label,opts){var lab=el("label",null,label);var s2=el("select");
+  opts.forEach(function(o){var op=el("option",null,o[1]);op.value=o[0];s2.appendChild(op)});lab.appendChild(s2);lab._sel=s2;return lab}
+ function resultTable(parent,cols,rows){
+  parent.innerHTML="";
+  if(!rows.length){parent.appendChild(el("p","er-rel","0 rows — prueba otro filtro."));return}
+  var table=el("table"),thead=el("thead"),htr=el("tr");
+  cols.forEach(function(c){htr.appendChild(el("th",null,c))});thead.appendChild(htr);table.appendChild(thead);
+  var tbody=el("tbody");
+  rows.forEach(function(r,i){var tr=el("tr","rowin");tr.style.animationDelay=(REDUCED?0:i*110)+"ms";
+   r.forEach(function(v){tr.appendChild(el("td",null,String(v)))});tbody.appendChild(tr)});
+  table.appendChild(tbody);parent.appendChild(table);
+  parent.appendChild(el("p","er-rel",rows.length+" row(s) · resultado ilustrativo con datos de ejemplo."));
+ }
+ function render(kind){
+  bSql.setAttribute("aria-pressed",kind==="sql"?"true":"false");
+  bMongo.setAttribute("aria-pressed",kind==="mongo"?"true":"false");
+  body.innerHTML="";
+  var qb=el("div","qb"),code=el("pre","db-code"),run=el("button","db-run","▶ Run query");run.type="button";
+  var res=el("div","db-result");res.setAttribute("aria-live","polite");
+  if(kind==="sql"){
+   body.appendChild(el("span","db-project","EFIWII · course-platform-flask-fastapi · MySQL"));
+   var grid=el("div","er-grid");
+   [["users",[["id","PK"],["name",""],["email","UQ"],["role",""]]],
+    ["courses",[["id","PK"],["title",""],["level",""],["price",""]]],
+    ["enrolments",[["user_id","FK"],["course_id","FK"],["enrolled_at",""],["progress",""]]]]
+   .forEach(function(t){var tab=el("div","er-table");tab.appendChild(el("h5",null,t[0]));
+    var ul=el("ul");t[1].forEach(function(col){var li=el("li");
+     li.appendChild(el("span",null,col[0]));li.appendChild(el("span","tag",col[1]));ul.appendChild(li)});
+    tab.appendChild(ul);grid.appendChild(tab)});
+   body.appendChild(grid);
+   body.appendChild(el("p","er-rel","users 1—N enrolments N—1 courses · claves, restricciones y joins"));
+   var tSel=sel("Tabla",[["enrolments","enrolments (con JOIN)"],["users","users"],["courses","courses"]]);
+   var fWrap=el("div"),oWrap=el("div");
+   qb.appendChild(tSel);qb.appendChild(fWrap);qb.appendChild(oWrap);body.appendChild(qb);
+   body.appendChild(code);body.appendChild(run);body.appendChild(res);
+   var fSel,oSel;
+   function rebuild(){var t=SQL[tSel._sel.value];
+    fWrap.innerHTML="";oWrap.innerHTML="";
+    var fl=sel("Filtro WHERE",t.filters),ol=sel("Orden ORDER BY",t.orders);
+    fSel=fl._sel;oSel=ol._sel;fWrap.appendChild(fl);oWrap.appendChild(ol);
+    fSel.addEventListener("change",gen);oSel.addEventListener("change",gen);gen();}
+   function gen(){var t=SQL[tSel._sel.value];
+    var f=t.filters.filter(function(x){return x[0]===fSel.value})[0];
+    code.textContent="SELECT "+t.select+"\nFROM "+t.from+(f[2]?"\nWHERE "+f[2]:"")+"\nORDER BY "+oSel.value+";";}
+   tSel._sel.addEventListener("change",rebuild);rebuild();
+   run.addEventListener("click",function(){var t=SQL[tSel._sel.value],rows=t.rows.slice();
+    if(fSel.value==="gt50")rows=rows.filter(function(r){return r[2]>50});
+    if(fSel.value==="ml")rows=rows.filter(function(r){return r[1]==="Machine Learning"});
+    if(fSel.value==="student"||fSel.value==="instructor")rows=rows.filter(function(r){return r[2]===fSel.value});
+    if(fSel.value==="beginner")rows=rows.filter(function(r){return r[1]==="beginner"});
+    if(fSel.value==="cheap")rows=rows.filter(function(r){return r[2]<100});
+    var parts=oSel.value.split(" "),idx=t.cols.indexOf(parts[0].replace(/^[uc]\./,""));
+    if(idx<0)idx=0;
+    rows.sort(function(a,b){var x=a[idx],y=b[idx];return (x<y?-1:x>y?1:0)*(parts[1]==="DESC"?-1:1)});
+    resultTable(res,t.cols,rows);});
+  }else{
+   body.appendChild(el("span","db-project","Lunaria · watch-store-flask-mongodb · MongoDB"));
+   body.appendChild(el("pre","db-code",'{\n  "name": "Lunaria Chrono 38", "collection": "eclipse",\n  "price_eur": 249,\n  "specs": { "case_mm": 38, "movement": "automatic" },\n  "tags": ["steel", "sapphire"]\n}'));
+   var cSel=sel("Colección",[["watches","db.watches"]]);
+   var fSel2=sel("Filtro",[["all","Sin filtro"],["automatic",'specs.movement = "automatic"'],["cheap","price_eur < 300"],["eclipse",'collection = "eclipse"']]);
+   var oSel2=sel("Orden",[["price_asc","price_eur ↑"],["price_desc","price_eur ↓"],["name","name A–Z"]]);
+   qb.appendChild(cSel);qb.appendChild(fSel2);qb.appendChild(oSel2);body.appendChild(qb);
+   body.appendChild(code);body.appendChild(run);body.appendChild(res);
+   function gen2(){
+    var f={all:"{}",automatic:'{ "specs.movement": "automatic" }',cheap:"{ price_eur: { $lt: 300 } }",eclipse:'{ collection: "eclipse" }'}[fSel2._sel.value];
+    var o={price_asc:"{ price_eur: 1 }",price_desc:"{ price_eur: -1 }",name:"{ name: 1 }"}[oSel2._sel.value];
+    code.textContent="db.watches.find(\n  "+f+",\n  { name: 1, collection: 1, price_eur: 1 }\n).sort("+o+")";}
+   [fSel2,oSel2].forEach(function(x){x._sel.addEventListener("change",gen2)});gen2();
+   run.addEventListener("click",function(){var rows=WATCHES.slice();
+    if(fSel2._sel.value==="automatic")rows=rows.filter(function(r){return r[3]==="automatic"});
+    if(fSel2._sel.value==="cheap")rows=rows.filter(function(r){return r[2]<300});
+    if(fSel2._sel.value==="eclipse")rows=rows.filter(function(r){return r[1]==="eclipse"});
+    if(oSel2._sel.value==="price_asc")rows.sort(function(a,b){return a[2]-b[2]});
+    if(oSel2._sel.value==="price_desc")rows.sort(function(a,b){return b[2]-a[2]});
+    if(oSel2._sel.value==="name")rows.sort(function(a,b){return a[0]<b[0]?-1:1});
+    resultTable(res,["name","collection","price_eur"],rows.map(function(r){return [r[0],r[1],r[2]]}));});
+  }
+ }
+ bSql.addEventListener("click",function(){render("sql")});
+ bMongo.addEventListener("click",function(){render("mongo")});
+ render("sql");
+ return box;
+}
+function mlSimulator(){
+ var box=el("div","viz sim");
+ box.appendChild(el("h4",null,"Mini-simulador ML — el umbral de decisión"));
+ var tag=el("span","illus-tag","simulación ilustrativa · distribución sintética, no métricas de tu modelo");
+ box.appendChild(tag);
+ box.appendChild(el("p","sub","Tu enfoque «From Model to Impact» en jugable: mueve el umbral y mira cuántas reservas de un ejemplo sintético de 1.000 se marcan como riesgo de cancelación frente a las que pasan. El trade-off es la lección; los números no son de tu XGBoost."));
+ var grid=el("div","sim-grid");
+ var left=el("div");
+ var buckets=[42,68,95,128,152,148,122,96,74,75]; // synthetic illustrative shape, sums 1000
+ var svgNS="http://www.w3.org/2000/svg";
+ var svg=document.createElementNS(svgNS,"svg");
+ svg.setAttribute("viewBox","0 0 320 150");svg.setAttribute("width","100%");
+ svg.setAttribute("role","img");svg.setAttribute("aria-label","Distribución ilustrativa de puntuaciones de riesgo");
+ var maxB=Math.max.apply(null,buckets),rects=[];
+ buckets.forEach(function(v,i){
+  var r=document.createElementNS(svgNS,"rect");
+  var h=v/maxB*108;
+  r.setAttribute("x",8+i*31);r.setAttribute("y",122-h);r.setAttribute("width",24);
+  r.setAttribute("height",h);r.setAttribute("rx",4);r.setAttribute("fill","var(--a)");
+  svg.appendChild(r);rects.push(r);});
+ var line=document.createElementNS(svgNS,"line");
+ line.setAttribute("y1",6);line.setAttribute("y2",126);
+ line.setAttribute("stroke","#ffb020");line.setAttribute("stroke-width","3");
+ line.setAttribute("stroke-dasharray","5 4");svg.appendChild(line);
+ var axis=document.createElementNS(svgNS,"text");
+ axis.setAttribute("x",8);axis.setAttribute("y",144);axis.setAttribute("fill","var(--mutv)");
+ axis.setAttribute("font-size","10");axis.textContent="riesgo predicho 0 → 1 (ilustrativo)";
+ svg.appendChild(axis);
+ left.appendChild(svg);
+ var lab=el("label",null,"Umbral: ");lab.style.fontWeight="700";
+ var val=el("span","result-count","0.50");lab.appendChild(val);left.appendChild(lab);
+ var slider=el("input");slider.type="range";slider.min="0.05";slider.max="0.95";slider.step="0.01";slider.value="0.5";
+ slider.setAttribute("aria-label","Umbral de decisión (simulación ilustrativa)");
+ left.appendChild(slider);
+ var right=el("div","sim-nums");
+ var flagged=el("div"),passed=el("div");
+ flagged.appendChild(el("b",null,"—"));flagged.appendChild(el("span",null,"marcadas como riesgo (≥ umbral)"));
+ passed.appendChild(el("b",null,"—"));passed.appendChild(el("span",null,"pasan sin marcar (< umbral)"));
+ right.appendChild(flagged);right.appendChild(passed);
+ var note=el("p","viz-detail");right.appendChild(note);
+ grid.appendChild(left);grid.appendChild(right);box.appendChild(grid);
+ function update(){
+  var t=parseFloat(slider.value);val.textContent=t.toFixed(2);
+  var x=8+t*304;line.setAttribute("x1",x);line.setAttribute("x2",x);
+  var f=0;
+  buckets.forEach(function(v,i){var mid=(i+0.5)/10;
+   rects[i].setAttribute("fill",mid>=t?"#ffb020":"var(--a)");
+   rects[i].setAttribute("opacity",mid>=t?"1":"0.55");
+   if(mid>=t)f+=v;});
+  flagged.querySelector("b").textContent=String(f);
+  passed.querySelector("b").textContent=String(1000-f);
+  note.textContent=t<0.35?"Umbral bajo: marcas mucho — cazas más cancelaciones, pero molestas a clientes que no iban a cancelar."
+   :t>0.7?"Umbral alto: solo marcas lo casi seguro — dejas pasar cancelaciones que un umbral medio habría cazado."
+   :"Zona media: el equilibrio que se busca al ajustar el umbral al coste de cada error, no solo al accuracy.";
+ }
+ slider.addEventListener("input",update);update();
+ return box;
+}
+function typeInto(node,text,speed){
+ if(REDUCED){node.textContent=text;return}
+ var i=0;node.textContent="";
+ var iv=setInterval(function(){i++;node.textContent=text.slice(0,i);
+  if(i>=text.length)clearInterval(iv)},speed||34);
+}
+function frameHead(cls,barItems,promptText,nameText){
+ var f=el("div","frame v "+cls);
+ var bar=el("div","bar");
+ barItems.forEach(function(it){
+  if(it.dot){var d=el("span","dot");d.style.background=it.dot;d.setAttribute("aria-hidden","true");bar.appendChild(d)}
+  else if(it.live){var l=el("span","live");l.appendChild(el("i"));l.appendChild(document.createTextNode(it.live));bar.appendChild(l)}
+  else bar.appendChild(el("span",null,it));});
+ f.appendChild(bar);
+ var inner=el("div","inner");f.appendChild(inner);
+ var prompt=el("p","prompt");var typed=el("span");prompt.appendChild(typed);
+ var cur=el("span","cursor");cur.setAttribute("aria-hidden","true");prompt.appendChild(cur);
+ inner.appendChild(prompt);
+ inner.appendChild(el("h3","name",nameText||"Amaia Martin Grande"));
+ f._inner=inner;f._typed=typed;f._promptText=promptText;
+ return f;
+}
+
+
+
+/* ===== Centro de operaciones · Ámbar orbital (original) ===== */
+var mount=document.getElementById("mount");
+(function(){
+ var f=frameHead("t-ops",["operations / amaia / systems-map",{live:"ALL SYSTEMS NOMINAL"}],
+  "▸ dashboard: profile-systems");
+ f.setAttribute("data-palette","ambar");
+ var inner=f._inner;
+ inner.appendChild(buildDesc("p2"));
+ inner.appendChild(navBtns("p2"));
+ var mapBox=el("div","viz");
+ mapBox.appendChild(el("h4",null,"Systems map — tap a node"));
+ mapBox.appendChild(el("p","sub","How your pieces connect now that everything is uploaded: APIs talk to relational and document databases, models and pipelines feed them, demos expose them."));
+ var map=el("div","sysmap");
+ map.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+
+  '<line class="link" x1="50" y1="48" x2="16" y2="15"/><line class="link" x1="50" y1="48" x2="84" y2="15"/>'+
+  '<line class="link" x1="50" y1="48" x2="50" y2="11"/><line class="link" x1="50" y1="48" x2="16" y2="85"/>'+
+  '<line class="link" x1="50" y1="48" x2="84" y2="85"/><line class="link" x1="50" y1="48" x2="50" y2="89"/>'+
+  '<line class="link" x1="16" y1="15" x2="84" y2="15"/><line class="link" x1="16" y1="85" x2="84" y2="85"/></svg>';
+ var NODES=[
+  {id:"hub",x:50,y:48,b:"APIs & demos",s:"Flask · FastAPI · Pages",hub:true,
+   d:"The front door: Flask and FastAPI services, with six live demos on GitHub Pages so anyone can try the work, not just read it.",
+   repos:["course-platform-flask-fastapi","watch-store-flask-mongodb","ecommerce-devops-monitoring"]},
+  {id:"sql",x:16,y:15,b:"MySQL / SQL",s:"relational · EFIWII",
+   d:"Relational modelling where consistency matters: users, courses and enrolments with keys and joins in EFIWII.",
+   repos:["course-platform-flask-fastapi"]},
+  {id:"mongo",x:84,y:15,b:"MongoDB",s:"documents · Lunaria",
+   d:"Document modelling where the catalogue flexes: nested specs per watch in Lunaria, queried without joins.",
+   repos:["watch-store-flask-mongodb"]},
+  {id:"ml",x:50,y:11,b:"ML models",s:"XGBoost · NLP · NN",
+   d:"Models with business thresholds: hotel cancellations with XGBoost, financial sentiment NLP and the Técnicas Reunidas neural networks.",
+   repos:["hotel-cancellation-xgboost","financial-sentiment-nlp","redes_neuronales"]},
+  {id:"stream",x:16,y:85,b:"Streaming & data",s:"Spark · Kafka · Shiny",
+   d:"Data in motion and data on screen: NYC taxi batch + streaming with Spark and Kafka, airline routes in R Shiny.",
+   repos:["nyc-taxi-spark-kafka","oceanic-airlines-shiny"]},
+  {id:"crypto",x:84,y:85,b:"Crypto & quantum",s:"LSB · BSGS · Qiskit",
+   d:"The playful wing, all with demos: steganography, discrete logarithms and a qubit on the Bloch sphere.",
+   repos:["lsb-steganography","bsgs-vs-pollard-rho","bloch-sphere-qiskit"]},
+  {id:"vision",x:50,y:89,b:"Vision & robotics",s:"PiCar-X · fruit CV",
+   d:"Eyes and wheels: the PiCar-X environmental robot and fruit image classification.",
+   repos:["UAX-efecto-invernadero","artificial_vision"]}];
+ var detail=el("div","sys-detail");detail.setAttribute("aria-live","polite");
+ var nodeBtns={};
+ function showNode(n){
+  Object.keys(nodeBtns).forEach(function(k){nodeBtns[k].setAttribute("aria-pressed",k===n.id?"true":"false")});
+  detail.innerHTML="";
+  detail.appendChild(el("h4",null,n.b));
+  detail.appendChild(el("p",null,n.d));
+  var ul=el("ul");
+  n.repos.forEach(function(r){var p=PROJECTS.filter(function(x){return x.repo===r})[0];
+   var li=el("li");li.appendChild(el("span",null,p.title));
+   li.appendChild(el("span",null,p.stack));
+   ul.appendChild(li)});
+  detail.appendChild(ul);
+ }
+ NODES.forEach(function(n){
+  var b=el("button","sys-node"+(n.hub?" hub":""));b.type="button";
+  b.style.left=n.x+"%";b.style.top=n.y+"%";
+  b.appendChild(el("b",null,n.b));b.appendChild(el("span",null,n.s));
+  b.setAttribute("aria-pressed","false");
+  b.addEventListener("click",function(){showNode(n)});
+  nodeBtns[n.id]=b;map.appendChild(b);});
+ mapBox.appendChild(map);mapBox.appendChild(detail);
+ showNode(NODES[0]);
+ inner.appendChild(mapBox);
+ var chart=chartViz(null);
+ inner.appendChild(chart);
+ inner.appendChild(mlSimulator());
+ inner.appendChild(dbExplorer());
+ mount.appendChild(f);
+ typeInto(f._typed,f._promptText);
+ f.querySelectorAll(".viz").forEach(function(v){if(v._animate)v._animate()});
+})();
+</script>
+</body>
+</html>
