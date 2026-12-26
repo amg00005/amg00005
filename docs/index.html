@@ -670,7 +670,7 @@ function frameHead(cls,barItems,promptText,nameText){
   if(it.dot){var d=el("span","dot");d.style.background=it.dot;d.setAttribute("aria-hidden","true");bar.appendChild(d)}
   else if(it.live){var l=el("span","live");l.appendChild(el("i"));l.appendChild(document.createTextNode(it.live));bar.appendChild(l)}
   else bar.appendChild(el("span",null,it));});
- f.appendChild(bar);
+ if(barItems.length)f.appendChild(bar);
  var inner=el("div","inner");f.appendChild(inner);
  var prompt=el("p","prompt");var typed=el("span");prompt.appendChild(typed);
  var cur=el("span","cursor");cur.setAttribute("aria-hidden","true");prompt.appendChild(cur);
@@ -685,7 +685,7 @@ function frameHead(cls,barItems,promptText,nameText){
 /* ===== Centro de operaciones · Ámbar orbital (original) ===== */
 var mount=document.getElementById("mount");
 (function(){
- var f=frameHead("t-ops",["operations / amaia / systems-map",{live:"ALL SYSTEMS NOMINAL"}],
+ var f=frameHead("t-ops",[],
   "▸ dashboard: profile-systems");
  f.setAttribute("data-palette","ambar");
  var inner=f._inner;
