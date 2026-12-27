@@ -107,3 +107,8 @@ The qubit stays in **|0⟩**. Measuring it gives 0 with 100% and 1 with 0%.
 
 </details>
 
+---
+
+**Want to try more?** Open my [interactive portfolio](https://amg00005.github.io/amg00005/) and play with my projects in your browser.
+
+**Get in touch:** [amaiamartingrande@gmail.com](mailto:amaiamartingrande@gmail.com)
