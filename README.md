@@ -1,1 +1,109 @@
-<p><a href="https://amg00005.github.io/amg00005/"><img src="assets/header.svg" alt="Amaia Martín Grande. Data Science and Machine Learning Engineer, AI and Backend Development" width="100%" align="top"></a><a href="https://amg00005.github.io/amg00005/"><img src="assets/intro.svg" alt="I am a Data Science and AI student, specialized in building end-to-end Machine Learning solutions and data-driven systems. I don&#x27;t just train models: I design solutions, evaluate their impact and integrate them into applications." width="100%" align="top"></a><a href="https://amg00005.github.io/amg00005/"><img src="assets/open.svg" alt="Open the interactive version" width="100%" align="top"></a><a href="https://amg00005.github.io/amg00005/#approach"><img src="assets/t-approach.svg" alt="From model to impact. A good model is not enough. The real value lies in making it usable, interpretable and economically meaningful." width="100%" align="top"></a><a href="https://amg00005.github.io/amg00005/#approach"><img src="assets/approach.svg" alt="Workflow: data, features, model, evaluation, deployment" width="100%" align="top"></a><a href="https://amg00005.github.io/amg00005/#systems"><img src="assets/t-map.svg" alt="Systems map. How the areas of my work connect. Click to explore the projects behind each one." width="100%" align="top"></a><a href="https://amg00005.github.io/amg00005/#systems"><img src="assets/map.svg" alt="Systems map: APIs and demos in the centre, linked to MySQL, ML models, MongoDB, streaming and data, vision and robotics, and crypto and quantum" width="100%" align="top"></a><a href="https://amg00005.github.io/amg00005/#lab-duel"><img src="assets/t-duel.svg" alt="You against my model. Real hotel bookings my model never saw in training. Was each one cancelled in the last 30 days before arrival? Click your answer." width="100%" align="top"></a><a href="https://amg00005.github.io/amg00005/#lab-duel"><img src="assets/q1.svg" alt="Booking. Hotel: City hotel, Guest from: France, Booked through: Online agency, Booked: 20 days ahead, Arrives in: November, Stay: 3 nights, 2 guests, Price: €508, Special requests: none, Booking: 1 of 5" width="100%" align="top"></a><a href="play/duel-1-0-0.md"><img src="assets/yes.svg" alt="Cancelled late" width="50%" align="top"></a><a href="play/duel-1-1-1.md"><img src="assets/no.svg" alt="Not cancelled late" width="50%" align="top"></a><a href="https://amg00005.github.io/amg00005/#lab-qubit"><img src="assets/t-qubit.svg" alt="Move a qubit. Every gate is half a turn of the sphere. Click one, right here on GitHub." width="100%" align="top"></a><a href="https://amg00005.github.io/amg00005/#lab-qubit"><img src="assets/q-start.svg" alt="The qubit is in state |0&gt;. Measuring it gives 0 with 100% and 1 with 0%" width="100%" align="top"></a><a href="play/qubit-0H.md"><img src="assets/gH.svg" alt="H" width="25%" align="top"></a><a href="play/qubit-0X.md"><img src="assets/gX.svg" alt="X" width="25%" align="top"></a><a href="play/qubit-0Y.md"><img src="assets/gY.svg" alt="Y" width="25%" align="top"></a><a href="play/qubit-0Z.md"><img src="assets/gZ.svg" alt="Z" width="25%" align="top"></a><a href="https://amg00005.github.io/amg00005/#lab"><img src="assets/t-lab.svg" alt="Seven things to try. Each one is a piece of a real project, running in your browser." width="100%" align="top"></a><a href="https://amg00005.github.io/amg00005/#lab-duel"><img src="assets/l-duel.svg" alt="You against my model. Ten real bookings: can you beat it?" width="100%" align="top"></a><a href="https://amg00005.github.io/amg00005/#lab-threshold"><img src="assets/l-threshold.svg" alt="Draw the line. Move the threshold of a real model" width="100%" align="top"></a><a href="https://amg00005.github.io/amg00005/#lab-qubit"><img src="assets/l-qubit.svg" alt="Move a qubit. Turn the sphere, then measure" width="100%" align="top"></a><a href="https://amg00005.github.io/amg00005/#lab-secret"><img src="assets/l-secret.svg" alt="Hide a message. Your text in the last bit of a picture" width="100%" align="top"></a><a href="https://amg00005.github.io/amg00005/#lab-headline"><img src="assets/l-headline.svg" alt="Write a headline. And try to fool a sentiment model" width="100%" align="top"></a><a href="https://amg00005.github.io/amg00005/#lab-rush"><img src="assets/l-rush.svg" alt="A day of taxis. Turn the clock over 3.4 million trips" width="100%" align="top"></a><a href="https://amg00005.github.io/amg00005/#lab-query"><img src="assets/l-query.svg" alt="Run a query. SQL and MongoDB, on sample data" width="100%" align="top"></a><a href="https://amg00005.github.io/amg00005/#stack"><img src="assets/stack.svg" alt="Tech stack. Data &amp; AI: XGBoost, Random Forest, SVM, Naive Bayes, GridSearchCV, SMOTE, threshold tuning. Backend: Python, FastAPI, Flask, REST APIs. Databases: MySQL, MongoDB. Data &amp; tools: Pandas, NumPy, scikit-learn, Spark, Kafka, Docker. Visualization: Shiny (R), Grafana." width="100%" align="top"></a><a href="https://amg00005.github.io/amg00005/"><img src="assets/now.svg" alt="Currently. Completing my degree in Data Science &amp; AI. Improving ML models and exploring advanced optimization. Building APIs and scalable backend systems. Learning data visualization and BI with Shiny." width="100%" align="top"></a></p>
+<picture><img src="assets/overview.svg" alt="Amaia Martín Grande. Data Science and Machine Learning Engineer, AI and Backend Development. I am a Data Science and AI student. I build end-to-end Machine Learning solutions, evaluate their impact and integrate them into applications. Below: a map of my work, my five steps from data to deployment, my hotel cancellation model with a moving threshold, a qubit, New York taxi trips by hour, a MongoDB query, a message hidden in a picture, a headline sentiment gauge, what I am doing now, and my tools: Python, XGBoost, scikit-learn, Pandas, Spark, Kafka, FastAPI, Flask, MySQL, MongoDB, Docker, Qiskit, Shiny, Grafana" width="100%"></picture>
+
+<details>
+<summary><b>Play: can you beat my model?</b></summary>
+
+It predicts which hotel bookings will be cancelled in the last 30 days before arrival. It never saw these three in training. Click your answer.
+
+**Booking 1.** City hotel. Guest from France, booked through an online agency 20 days ahead. 3 nights in November for 2 guests, €508, no special requests.
+
+<details>
+<summary>I think it was cancelled</summary>
+
+**Wrong.** It was not cancelled in the last 30 days. My model gave it a risk of 0.20, so it got it right.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/risk1-dark.svg"><img src="assets/risk1-light.svg" alt="Risk 0.20, threshold 0.30" width="340"></picture>
+
+</details>
+
+<details>
+<summary>I think it was not cancelled</summary>
+
+**Right.** It was not cancelled in the last 30 days. My model gave it a risk of 0.20, so it got it right too.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/risk1-dark.svg"><img src="assets/risk1-light.svg" alt="Risk 0.20, threshold 0.30" width="340"></picture>
+
+</details>
+
+**Booking 2.** City hotel. Guest from Spain, booked through a travel agency 56 days ahead. 4 nights in April for 3 guests, €480, no special requests.
+
+<details>
+<summary>I think it was cancelled</summary>
+
+**Right.** It was cancelled. My model gave it a risk of 0.93, so it got it right too.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/risk3-dark.svg"><img src="assets/risk3-light.svg" alt="Risk 0.93, threshold 0.30" width="340"></picture>
+
+</details>
+
+<details>
+<summary>I think it was not cancelled</summary>
+
+**Wrong.** It was cancelled. My model gave it a risk of 0.93, so it got it right.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/risk3-dark.svg"><img src="assets/risk3-light.svg" alt="Risk 0.93, threshold 0.30" width="340"></picture>
+
+</details>
+
+**Booking 3.** City hotel. Guest from Portugal, booked through an online agency 4 days ahead. 2 nights in November for 2 guests, €156, 1 special request.
+
+<details>
+<summary>I think it was cancelled</summary>
+
+**Right.** It was cancelled. My model gave it a risk of 0.10, so it got it wrong.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/risk2-dark.svg"><img src="assets/risk2-light.svg" alt="Risk 0.10, threshold 0.30" width="340"></picture>
+
+</details>
+
+<details>
+<summary>I think it was not cancelled</summary>
+
+**Wrong.** It was cancelled. My model gave it a risk of 0.10, so it got it wrong too.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/risk2-dark.svg"><img src="assets/risk2-light.svg" alt="Risk 0.10, threshold 0.30" width="340"></picture>
+
+</details>
+
+</details>
+
+<details>
+<summary><b>Play: move a qubit</b></summary>
+
+It starts in **|0⟩**. Click a gate.
+
+<details>
+<summary><b>H</b></summary>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/q-0H-dark.svg"><img src="assets/q-0H-light.svg" alt="Bloch sphere with the qubit in state +" width="210"></picture>
+
+The qubit goes to **|+⟩**. Measuring it gives 0 with 50% and 1 with 50%.
+
+</details>
+<details>
+<summary><b>X</b></summary>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/q-0X-dark.svg"><img src="assets/q-0X-light.svg" alt="Bloch sphere with the qubit in state 1" width="210"></picture>
+
+The qubit goes to **|1⟩**. Measuring it gives 0 with 0% and 1 with 100%.
+
+</details>
+<details>
+<summary><b>Y</b></summary>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/q-0Y-dark.svg"><img src="assets/q-0Y-light.svg" alt="Bloch sphere with the qubit in state 1" width="210"></picture>
+
+The qubit goes to **|1⟩**. Measuring it gives 0 with 0% and 1 with 100%.
+
+</details>
+<details>
+<summary><b>Z</b></summary>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/q-0Z-dark.svg"><img src="assets/q-0Z-light.svg" alt="Bloch sphere with the qubit in state 0" width="210"></picture>
+
+The qubit stays in **|0⟩**. Measuring it gives 0 with 100% and 1 with 0%.
+
+</details>
+
+</details>
+
